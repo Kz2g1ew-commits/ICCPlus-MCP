@@ -35,7 +35,8 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "1.32.1",
+    "@antv/expr": "1.0.2",
+    "@modelcontextprotocol/sdk": "1.32.2",
     "ajv": "8.20.0",
     "jszip": "3.10.1",
     "mime-types": "3.0.1",
@@ -44,11 +45,11 @@
   "devDependencies": {
     "@types/mime-types": "3.0.1",
     "@types/node": "26.1.1",
-    "ts-json-schema-generator": "2.9.0",
+    "ts-json-schema-generator": "2.10.0",
     "typescript": "5.9.3",
     "vitest": "4.1.12"
   },
   "overrides": {
-    "@hono/node-server": "2.0.11"
+    "@hono/node-server": "2.1.11"
   }
 }

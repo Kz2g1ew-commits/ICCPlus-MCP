@@ -1,8 +1,21 @@
 import { Ajv, type ErrorObject, type ValidateFunction } from 'ajv';
 import schemaJson from '../generated/iccplus.schema.json' with { type: 'json' };
 import { validateCustomCss } from './custom-css.js';
-import { asArray, asBoolean, asNumber, asObject, asObjectArray, asString, isJsonObject } from './json.js';
+import { evaluate as evaluateExpression } from '@antv/expr';
+import { asArray, asBoolean, asNumber, asObject, asObjectArray, asString, cloneJson, isJsonObject } from './json.js';
 import { ModelIndex } from './model-index.js';
+import {
+  applyViewerLoadMigration,
+  CMP_CHOICE,
+  CMP_GROUP,
+  CMP_NUMBER,
+  CMP_POINT,
+  CMP_ROW,
+  COMPARISON_TYPES,
+  forEachRequirementList,
+  formatLoadMigrationChange,
+  harmfulLoadMigrationChanges,
+} from './requirement-migration.js';
 import type {
   Diagnostic,
   EntityType,
@@ -40,7 +53,17 @@ function discriminatedSchema(schema: typeof schemaJson): JsonObject {
     then: { $ref: '#/definitions/SelectableAddon' },
     else: { $ref: '#/definitions/NonSelectableAddon' },
   };
+  relaxRuntimeDefaults(definitions);
   return copy;
+}
+
+// ICC Plus v2.11 declares Discount.showOrig as required, but discounts saved
+// by older versions lack it and the viewer reads a missing value as false.
+function relaxRuntimeDefaults(definitions: JsonObject): void {
+  const discount = asObject(definitions.Discount);
+  if (discount && Array.isArray(discount.required)) {
+    discount.required = discount.required.filter((field) => field !== 'showOrig');
+  }
 }
 
 const structuralValidator: ValidateFunction = ajv.compile(discriminatedSchema(schemaJson));
@@ -187,20 +210,137 @@ function objectIdReferences(
   }
 }
 
+interface RequirementReferenceSets {
+  activatable: Set<string>;
+  points: Set<string>;
+  choices: Set<string>;
+  groups: Set<string>;
+  rows: Set<string>;
+  globalRequirements: Set<string>;
+  words: Set<string>;
+  variables: Set<string>;
+}
+
+function stringItems(value: JsonValue | undefined): Array<[number, string]> {
+  return asArray(value)
+    .map((item, index): [number, JsonValue] => [index, item])
+    .filter((entry): entry is [number, string] => typeof entry[1] === 'string');
+}
+
+function comparisonTargetReferences(
+  diagnostics: Diagnostic[],
+  node: JsonObject,
+  base: string,
+  idField: 'reqId1' | 'id',
+  sets: RequirementReferenceSets,
+  entityId: string | undefined,
+): void {
+  const cmpType = node.cmpType;
+  const legacyPointOperand = idField === 'id' && cmpType === undefined;
+  if (cmpType === CMP_POINT || legacyPointOperand) {
+    const id = asString(node[idField]);
+    if (id) reference(diagnostics, `${base}/${idField}`, id, sets.points, 'point', entityId);
+  } else if (cmpType === CMP_CHOICE) {
+    const id = asString(node[idField]);
+    if (id) reference(diagnostics, `${base}/${idField}`, id, sets.choices, 'selectable entity', entityId);
+  } else if (cmpType === CMP_ROW || cmpType === CMP_GROUP) {
+    const targets = cmpType === CMP_ROW ? sets.rows : sets.groups;
+    const kind = cmpType === CMP_ROW ? 'row' : 'group';
+    for (const [index, id] of stringItems(node.selTargets)) {
+      reference(diagnostics, `${base}/selTargets/${index}`, id, targets, kind, entityId);
+    }
+  } else if (cmpType !== undefined && cmpType !== CMP_NUMBER) {
+    diagnostics.push(diagnostic(
+      'requirement.unknown_comparison_target',
+      'warning',
+      `${base}/cmpType`,
+      `Comparison target ${JSON.stringify(cmpType)} is not one of ICC Plus v2.11 number (0), point (1), choice (2), row (3), or group (4); the viewer uses 0.`,
+      { ...(entityId ? { entityId } : {}), actual: cmpType as JsonValue },
+    ));
+  }
+}
+
+const CUSTOM_REFERENCE_KINDS: Record<string, { set: keyof RequirementReferenceSets; kind: string }> = {
+  point: { set: 'points', kind: 'point' },
+  choice: { set: 'choices', kind: 'selectable entity' },
+  row: { set: 'rows', kind: 'row' },
+  word: { set: 'words', kind: 'word' },
+  variable: { set: 'variables', kind: 'variable' },
+  req: { set: 'globalRequirements', kind: 'global requirement' },
+};
+
+function validateCustomExpression(
+  diagnostics: Diagnostic[],
+  expression: string,
+  base: string,
+  sets: RequirementReferenceSets,
+  entityId: string | undefined,
+): void {
+  const path = `${base}/reqId`;
+  const owner = entityId ? { entityId } : {};
+  if (expression.trim() === '') {
+    diagnostics.push(diagnostic(
+      'requirement.custom_empty',
+      'error',
+      path,
+      'A custom requirement needs an expression in reqId; an empty expression always fails.',
+      owner,
+    ));
+    return;
+  }
+  for (const match of expression.matchAll(/\{([^:{}]+):([^{}]+)\}/g)) {
+    const kind = match[1] ?? '';
+    const id = match[2] ?? '';
+    const target = CUSTOM_REFERENCE_KINDS[kind];
+    if (!target) {
+      diagnostics.push(diagnostic(
+        'requirement.custom_unknown_variable',
+        'error',
+        path,
+        `Custom requirement variable {${kind}:${id}} is not supported; ICC Plus replaces it with 0. Use point, choice, row, word, variable, or req.`,
+        { ...owner, actual: match[0] },
+      ));
+      continue;
+    }
+    reference(diagnostics, path, id, sets[target.set], target.kind, entityId);
+  }
+  // Substitute neutral values the same way the viewer substitutes live state,
+  // then let the upstream expression engine parse it.
+  const sample = expression.replace(/\{([^:{}]+):([^{}]+)\}/g, (_match, kind: string) =>
+    kind === 'word' ? '""' : '0'
+  );
+  try {
+    evaluateExpression(sample);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (!/^Undefined variable/i.test(message)) {
+      diagnostics.push(diagnostic(
+        'requirement.custom_syntax',
+        'error',
+        path,
+        `Custom requirement expression does not parse in the ICC Plus expression engine: ${message}. The viewer treats it as unmet.`,
+        { ...owner, actual: expression },
+      ));
+    } else {
+      diagnostics.push(diagnostic(
+        'requirement.custom_unknown_name',
+        'error',
+        path,
+        `Custom requirement expression uses a bare name (${message}); reference state with {point:ID}, {choice:ID}, {row:ID}, {word:ID}, {variable:ID}, or {req:ID}.`,
+        { ...owner, actual: expression },
+      ));
+    }
+  }
+}
+
 function validateRequirement(
   requirement: LocatedEntity,
   diagnostics: Diagnostic[],
-  sets: {
-    activatable: Set<string>;
-    points: Set<string>;
-    groups: Set<string>;
-    rows: Set<string>;
-    globalRequirements: Set<string>;
-    words: Set<string>;
-  },
+  sets: RequirementReferenceSets,
 ): void {
   const type = asString(requirement.value.type);
   const base = requirement.path;
+  const owner = requirement.id ? { entityId: requirement.id } : {};
   switch (type) {
     case 'id': {
       const id = asString(requirement.value.reqId).split('/ON#')[0] ?? '';
@@ -208,31 +348,20 @@ function validateRequirement(
       break;
     }
     case 'points':
-      reference(diagnostics, `${base}/reqId`, asString(requirement.value.reqId), sets.points, 'point', requirement.id);
-      break;
     case 'pointCompare':
       reference(diagnostics, `${base}/reqId`, asString(requirement.value.reqId), sets.points, 'point', requirement.id);
-      reference(diagnostics, `${base}/reqId1`, asString(requirement.value.reqId1), sets.points, 'point', requirement.id);
-      for (let index = 0; index < asObjectArray(requirement.value.more).length; index += 1) {
-        const item = asObjectArray(requirement.value.more)[index]!;
-        const id = asString(item.id);
-        if (id) reference(diagnostics, `${base}/more/${index}/id`, id, sets.points, 'point', requirement.id);
-      }
+      break;
+    case 'choice':
+      reference(diagnostics, `${base}/reqId`, asString(requirement.value.reqId), sets.choices, 'selectable entity', requirement.id);
       break;
     case 'selFromGroups':
-      for (let index = 0; index < asArray(requirement.value.selGroups).length; index += 1) {
-        const id = asArray(requirement.value.selGroups)[index];
-        if (typeof id === 'string') {
-          reference(diagnostics, `${base}/selGroups/${index}`, id, sets.groups, 'group', requirement.id);
-        }
+      for (const [index, id] of stringItems(requirement.value.selGroups)) {
+        reference(diagnostics, `${base}/selGroups/${index}`, id, sets.groups, 'group', requirement.id);
       }
       break;
     case 'selFromRows':
-      for (let index = 0; index < asArray(requirement.value.selRows).length; index += 1) {
-        const id = asArray(requirement.value.selRows)[index];
-        if (typeof id === 'string') {
-          reference(diagnostics, `${base}/selRows/${index}`, id, sets.rows, 'row', requirement.id);
-        }
+      for (const [index, id] of stringItems(requirement.value.selRows)) {
+        reference(diagnostics, `${base}/selRows/${index}`, id, sets.rows, 'row', requirement.id);
       }
       break;
     case 'gid':
@@ -247,6 +376,18 @@ function validateRequirement(
       break;
     case 'word':
       reference(diagnostics, `${base}/reqId`, asString(requirement.value.reqId), sets.words, 'word', requirement.id);
+      if (requirement.value.required === false) {
+        diagnostics.push(diagnostic(
+          'requirement.word_not_inverted',
+          'warning',
+          `${base}/required`,
+          'ICC Plus v2.11 evaluates a False word requirement exactly like a True one: it passes when the word matches.',
+          { ...owner, suggestion: 'Wrap a True word requirement in an X-of (or) requirement with required=false to negate it.' },
+        ));
+      }
+      break;
+    case 'custom':
+      validateCustomExpression(diagnostics, asString(requirement.value.reqId), base, sets, requirement.id);
       break;
     case 'or':
     case 'selFromWhole':
@@ -259,6 +400,36 @@ function validateRequirement(
         `Unknown requirement type ${JSON.stringify(type)} is preserved for forward compatibility.`,
         { entityId: requirement.id, actual: type },
       ));
+  }
+
+  if (COMPARISON_TYPES.has(type)) {
+    if (requirement.value.cmpType === undefined && type === 'pointCompare') {
+      // Pre-v2.11 point comparisons always targeted reqId1 as a point.
+      reference(diagnostics, `${base}/reqId1`, asString(requirement.value.reqId1), sets.points, 'point', requirement.id);
+    }
+    comparisonTargetReferences(diagnostics, requirement.value, base, 'reqId1', sets, requirement.id);
+    if (requirement.value.cmpType === CMP_CHOICE) {
+      diagnostics.push(diagnostic(
+        'requirement.choice_target_ignored',
+        'warning',
+        `${base}/cmpType`,
+        'ICC Plus v2.11.2 checkReq has no branch for a Choice Selection comparison target, so the viewer compares against 0.',
+        { ...owner, suggestion: 'Use a number target with a Choice Selection operand in more, or a custom requirement such as {choice:ID}.' },
+      ));
+    }
+    const operands = asObjectArray(requirement.value.more);
+    for (let index = 0; index < operands.length; index += 1) {
+      comparisonTargetReferences(diagnostics, operands[index]!, `${base}/more/${index}`, 'id', sets, requirement.id);
+    }
+    if (requirement.value.required === false) {
+      diagnostics.push(diagnostic(
+        'requirement.comparison_not_negatable',
+        'warning',
+        `${base}/required`,
+        'ICC Plus only evaluates comparison requirements with required=true; required=false always fails.',
+        owner,
+      ));
+    }
   }
 
   if (type === 'or') {
@@ -274,6 +445,32 @@ function validateRequirement(
       ));
     }
   }
+}
+
+// Reports requirement data that the viewer's unconditional load-time
+// migration (upstream migrateReq in v2.11.2) would rewrite.
+function validateLoadMigration(project: JsonObject, diagnostics: Diagnostic[]): void {
+  forEachRequirementList(project, (requirements, path) => {
+    for (let index = 0; index < requirements.length; index += 1) {
+      const top = cloneJson(requirements[index]!);
+      const harmful = harmfulLoadMigrationChanges(applyViewerLoadMigration(top, `${path}/${index}`));
+      for (const change of harmful) {
+        diagnostics.push(diagnostic(
+          'requirement.rewritten_on_load',
+          'warning',
+          `${change.path}/${change.field}`,
+          `The ICC Plus v2.11.2 viewer rewrites this field when it loads the project: ${formatLoadMigrationChange(change)}.`,
+          {
+            actual: change.before as JsonValue,
+            expected: change.after as JsonValue,
+            suggestion: change.field === 'cmpType'
+              ? 'Operands with type "id" are reset to a point operand; use a custom requirement for choice, row, or group operands.'
+              : 'Run iccplus_normalize to keep selNum and selFromOperators in sync, or use a custom requirement for "<" selection counts.',
+          },
+        ));
+      }
+    }
+  });
 }
 
 function validateMemberships(index: ModelIndex, diagnostics: Diagnostic[]): void {
@@ -513,9 +710,10 @@ function validateSemantic(project: JsonObject): Diagnostic[] {
 
   for (const requirement of index.byType.get('requirement') ?? []) {
     validateRequirement(requirement, diagnostics, {
-      activatable, points, groups, rows, globalRequirements, words,
+      activatable, points, choices, groups, rows, globalRequirements, words, variables,
     });
   }
+  validateLoadMigration(project, diagnostics);
   for (const score of index.byType.get('score') ?? []) {
     const pointId = asString(score.value.id);
     if (pointId) reference(diagnostics, `${score.path}/id`, pointId, points, 'point', score.id);

@@ -1,4 +1,4 @@
-# ICC Plus v2.10.14 feature and mechanism analysis
+# ICC Plus v2.11.2 feature and mechanism analysis
 
 This document is the semantic companion to the generated
 [`CODEBASE_INVENTORY.md`](CODEBASE_INVENTORY.md). It describes what the source
@@ -8,7 +8,7 @@ does, how the model drives it, and how the MCP surface exposes it.
 
 The audit used the Svelte 5 source repository
 [`wahaha303/ICC-Plus-Svelte`](https://github.com/wahaha303/ICC-Plus-Svelte) at
-commit `21d340238fa16f4e66a61727f797d334b0486fda` (`v2.10.14`), not only the
+commit `fd308460ee9196777c651c6fa1d90eb494f4b67e` (`v2.11.2`), not only the
 minified deployment bundle.
 
 The source analyzer retains every authored code/build/config/patch file from
@@ -24,7 +24,7 @@ artifact:
 | Fields referenced outside the type file | 901 |
 | Store functions | 191 |
 | Exported store functions | 100 |
-| Named functions/methods across all source files | 2,074 |
+| Named functions/methods across all source files | 2,108 |
 | Exported named source functions | 246 |
 | Deployment files | 76 |
 | Deployment bytes | 25,144,842 |
@@ -191,6 +191,13 @@ v2.10.14 also leaves the model unchanged. It restores the local viewer marker
 (`main.ts` renames its `app` export to `svelteApp`, so the store's `app` keeps
 its name) and stops refunding the pre-discount points when a choice whose
 discount requires another choice is deselected.
+v2.10.15 through v2.10.17 are runtime fixes (Neocities viewer, force-selected
+choices on build load, legacy browsers). v2.11.0 adds `cmpType`/`selTargets` to
+requirements and comparison operands, `showOrigScore` and `hideScoreUpdate` to
+choices and selectable addons, `Discount.showOrig` and
+`Score.discountShowOrigScore` runtime state, and moves the shared row, choice,
+addon, score, and requirement markup to `lib/shared`. v2.11.1 and v2.11.2 fix
+row-requirement deselection and requirement migration.
 
 ### Content and navigation effects
 
@@ -226,14 +233,39 @@ requirement. The model supports:
 | Type | Meaning |
 | --- | --- |
 | `id` | Selectable is selected; `/ON#N` requires at least N activations. |
-| `points` | A point value satisfies the configured comparison. |
-| `pointCompare` | An expression assembled from point IDs/literals and prioritized operators satisfies a comparison. |
+| `points`, `pointCompare` | Comparison whose left value is point `reqId`. |
+| `choice` (v2.11) | Comparison whose left value is the selection value of choice `reqId`. |
+| `selFromRows` | Comparison whose left value is the selection count of `selRows`. |
+| `selFromGroups` | Comparison whose left value is the selected member count of `selGroups`. |
+| `selFromWhole` | Comparison whose left value is the selection count of all main rows. |
 | `or` | At least `orNum` nested alternatives pass. |
-| `selFromGroups` | A selection count from specified groups passes. |
-| `selFromRows` | A selection count from specified rows passes. |
-| `selFromWhole` | A whole-project selection count passes. |
 | `gid` | A reusable global requirement passes. |
 | `word` | A named word has the required value/state. |
+| `custom` (v2.11) | The `@antv/expr` expression in `reqId` is truthy after variable substitution. |
+
+Since v2.11 every comparison shares one evaluator. `cmpType` picks the right
+value: 0 `reqPoints`, 1 point `reqId1`, 3 row `selTargets`, 4 group
+`selTargets`; 2 (choice) is offered by the creator but has no branch in
+`checkReq`, so it evaluates as 0. `operator` is 1 `>`, 2 `>=`, 3 `==`, 4 `<=`,
+5 `<`, 6 `!=`. `more` operands apply prioritized arithmetic to the right value
+and read a number, point, choice, row, or group by their own `cmpType`. A
+choice's value is `multipleUseVariable` for multi-select choices with
+`isMultipleUseVariable` and 1/0 otherwise. Comparisons have no `required=false`
+form. A `required=false` word requirement passes when the word matches, exactly
+like `required=true`.
+
+`custom` replaces `{point:ID}`, `{choice:ID}`, `{row:ID}`, `{word:ID}` (quoted
+text), `{variable:ID}` (0/1), and `{req:ID}` (0/1) and evaluates the result with
+`@antv/expr`; unknown variables become 0 and parse errors fail the requirement.
+
+`migrateReq` converts pre-v2.11 requirements: selection counts take
+`reqPoints` from `selNum` and their operator from `selFromOperators` (at least,
+exactly, at most, not exactly → `>=`, `==`, `<=`, `!=`), missing `cmpType`
+becomes point for `pointCompare` and number otherwise, and `more` operands of
+type `id`/`points` become point/number operands. `initializeApp` passes
+`tempApp.appVersion`, which projects never contain (they store `version`), so
+v2.11.2 runs this migration on every load of every project. The assignment
+also uses the top-level requirement's `selNum` for nested selection counts.
 
 Negation is represented through the requirement's `required` semantics.
 Visibility fields decide whether unmet/met requirements hide content or display
@@ -370,7 +402,7 @@ Official template packaging follows the creator's format:
   hashes/deduplicates equal content, writes asset files, and rewrites references;
 - viewer title/loading/favicon/font/custom-CSS values are applied safely.
 
-Packaging was integration-tested against both official `v2.10.14` template
+Packaging was integration-tested against both official `v2.11.2` template
 archives from the deployment repository.
 
 ## MCP coverage model

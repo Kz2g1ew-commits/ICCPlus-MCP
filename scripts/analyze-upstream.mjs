@@ -212,13 +212,14 @@ function collectTypeFields(typesFile, sourceText) {
   return { types, uniqueFields: [...uniqueFields].sort() };
 }
 
-function collectFunctions(storeFile, sourceText) {
+function collectFunctions(storeFile, sourceText, fileLabel) {
   const source = ts.createSourceFile(storeFile, sourceText, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
   const functions = [];
   function visit(node) {
     if (ts.isFunctionDeclaration(node) && node.name) {
       functions.push({
         name: node.name.text,
+        file: fileLabel,
         exported: node.modifiers?.some((modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword) ?? false,
         async: node.modifiers?.some((modifier) => modifier.kind === ts.SyntaxKind.AsyncKeyword) ?? false,
         line: lineOf(source, node.getStart(source)),
@@ -410,6 +411,15 @@ const outputRoot = resolve(args.output ?? join(process.cwd(), 'src/generated'));
 const analysisRoot = resolve(args.analysis ?? join(process.cwd(), 'analysis'));
 const typesFile = join(creatorRoot, 'src/lib/store/types.ts');
 const storeFile = join(creatorRoot, 'src/lib/store/store.svelte.ts');
+// v2.11 moved creator-only store functions into editor.svelte.ts.
+const engineFiles = [storeFile, join(creatorRoot, 'src/lib/store/editor.svelte.ts')]
+  .filter((file) => {
+    try {
+      return statSync(file).isFile();
+    } catch {
+      return false;
+    }
+  });
 const packageFile = join(creatorRoot, 'package.json');
 const creatorSourceFiles = walk(
   join(creatorRoot, 'src'),
@@ -449,7 +459,9 @@ const typesText = readFileSync(typesFile, 'utf8');
 const storeText = readFileSync(storeFile, 'utf8');
 const packageData = JSON.parse(readFileSync(packageFile, 'utf8'));
 const typeAnalysis = collectTypeFields(typesFile, typesText);
-const functions = collectFunctions(storeFile, storeText);
+const functions = engineFiles.flatMap((file) =>
+  collectFunctions(file, readFileSync(file, 'utf8'), relative(repositoryRoot, file))
+);
 const bindings = staticEvaluator(
   ts.createSourceFile(storeFile, storeText, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS),
 );
@@ -595,7 +607,7 @@ writeFileSync(join(outputRoot, 'deployment-manifest.json'), `${JSON.stringify(de
 writeFileSync(join(outputRoot, 'third-party-licenses.json'), `${JSON.stringify(thirdPartyLicenses, null, 2)}\n`);
 
 const functionRows = functions.map((item) =>
-  `| \`${item.name}\` | ${item.exported ? 'public' : 'internal'} | ${item.async ? 'yes' : 'no'} | \`${relative(repositoryRoot, storeFile)}:${item.line}\` |`
+  `| \`${item.name}\` | ${item.exported ? 'public' : 'internal'} | ${item.async ? 'yes' : 'no'} | \`${item.file}:${item.line}\` |`
 ).join('\n');
 const componentRows = components
   .filter((item) => item.file.endsWith('.svelte'))

@@ -1,5 +1,15 @@
-import { asArray, asNumber, asObjectArray, asString } from './json.js';
+import { evaluate } from '@antv/expr';
+import { asArray, asNumber, asObjectArray, asString, cloneJson } from './json.js';
 import { ModelIndex } from './model-index.js';
+import {
+  applyViewerLoadMigration,
+  CMP_CHOICE,
+  CMP_GROUP,
+  CMP_NUMBER,
+  CMP_POINT,
+  CMP_ROW,
+  formatLoadMigrationChange,
+} from './requirement-migration.js';
 import type { JsonObject, RequirementState } from './types.js';
 
 export interface RequirementTrace {
@@ -9,6 +19,8 @@ export interface RequirementTrace {
   result: boolean;
   detail: string;
   children: RequirementTrace[];
+  /** Fields the viewer's load-time migration rewrote before evaluation (top-level traces only). */
+  loadMigration?: string[];
 }
 
 export interface RequirementEvaluation {
@@ -33,16 +45,6 @@ function compare(left: number, right: number, operator: string): boolean {
     case '4': return left <= right;
     case '5': return left < right;
     case '6': return left !== right;
-    default: return false;
-  }
-}
-
-function selectionCompare(count: number, target: number, operator: string): boolean {
-  switch (operator || '1') {
-    case '1': return !(target > count || (target === 0 && count > 0));
-    case '2': return target === count;
-    case '3': return !(target < count || (target === 0 && count > 0));
-    case '4': return target !== count;
     default: return false;
   }
 }
@@ -142,145 +144,254 @@ function buildState(project: JsonObject, supplied: RequirementState): RuntimeSta
   return { selected, points, variables, words, rowSelections };
 }
 
+interface EvaluationContext {
+  project: JsonObject;
+  index: ModelIndex;
+  state: RuntimeState;
+}
+
+function entityValue(context: EvaluationContext, id: string, types: Array<Parameters<ModelIndex['one']>[1]>): JsonObject | undefined {
+  for (const type of types) {
+    const entity = context.index.one(id, type);
+    if (entity) return entity.value;
+  }
+  return undefined;
+}
+
+// choice.isSelectableMultiple && choice.isMultipleUseVariable ? multipleUseVariable : Number(isActive)
+function choiceValue(context: EvaluationContext, id: string): number {
+  const choice = entityValue(context, id, ['choice', 'selectable_addon']);
+  if (!choice) return 0;
+  const count = context.state.selected[id] ?? 0;
+  if (choice.isSelectableMultiple === true && choice.isMultipleUseVariable === true) return count;
+  return count > 0 ? 1 : 0;
+}
+
+function pointValue(context: EvaluationContext, id: string): number {
+  return context.state.points[id] ?? 0;
+}
+
+function stringList(value: JsonObject[string] | undefined): string[] {
+  return asArray(value).filter((item): item is string => typeof item === 'string');
+}
+
+function groupSelectionCount(context: EvaluationContext, groupIds: string[]): number {
+  let count = 0;
+  for (const groupId of groupIds) {
+    const group = context.index.one(groupId, 'group');
+    for (const id of stringList(group?.value.elements)) {
+      if ((context.state.selected[id] ?? 0) > 0) count += 1;
+    }
+  }
+  return count;
+}
+
+function rowSelectionCount(context: EvaluationContext, rowIds: string[]): number {
+  return rowIds.reduce((total, id) => total + (context.state.rowSelections[id] ?? 0), 0);
+}
+
+function comparisonTarget(context: EvaluationContext, node: JsonObject, idField: 'reqId1' | 'id', numberField: 'reqPoints' | 'points'): { value: number; label: string } {
+  const cmpType = node.cmpType;
+  if (cmpType === CMP_NUMBER && node[numberField] !== undefined) {
+    const value = Number(node[numberField]);
+    return { value, label: String(value) };
+  }
+  if (cmpType === CMP_POINT && node[idField] !== undefined) {
+    const id = asString(node[idField]);
+    return { value: pointValue(context, id), label: `point ${id}` };
+  }
+  if (cmpType === CMP_CHOICE && idField === 'id' && node.id !== undefined) {
+    const id = asString(node.id);
+    return { value: choiceValue(context, id), label: `choice ${id}` };
+  }
+  if (cmpType === CMP_GROUP && Array.isArray(node.selTargets)) {
+    const ids = stringList(node.selTargets);
+    return { value: groupSelectionCount(context, ids), label: `groups ${ids.join(',')}` };
+  }
+  if (cmpType === CMP_ROW && Array.isArray(node.selTargets)) {
+    const ids = stringList(node.selTargets);
+    return { value: rowSelectionCount(context, ids), label: `rows ${ids.join(',')}` };
+  }
+  if (cmpType === CMP_CHOICE) {
+    // v2.11.2 checkReq has no Choice branch for the main target, so it stays 0.
+    return { value: 0, label: 'choice target (ICC Plus v2.11.2 evaluates it as 0)' };
+  }
+  return { value: 0, label: `unsupported target ${JSON.stringify(cmpType ?? null)} (0)` };
+}
+
+function comparisonSource(context: EvaluationContext, node: JsonObject): { value: number; label: string } {
+  const type = asString(node.type);
+  switch (type) {
+    case 'points':
+    case 'pointCompare': {
+      const id = asString(node.reqId);
+      return { value: pointValue(context, id), label: `point ${id}` };
+    }
+    case 'choice': {
+      const id = asString(node.reqId);
+      return { value: choiceValue(context, id), label: `choice ${id}` };
+    }
+    case 'selFromGroups': {
+      const ids = stringList(node.selGroups);
+      return { value: groupSelectionCount(context, ids), label: `selected in groups ${ids.join(',')}` };
+    }
+    case 'selFromRows': {
+      const ids = stringList(node.selRows);
+      return { value: rowSelectionCount(context, ids), label: `selected in rows ${ids.join(',')}` };
+    }
+    default: {
+      const rows = context.index.byType.get('row') ?? [];
+      return { value: rowSelectionCount(context, rows.map((row) => row.id)), label: 'selected in all rows' };
+    }
+  }
+}
+
+function globalRequirementMet(context: EvaluationContext, id: string, globalStack: string[]): { met: boolean; traces: RequirementTrace[]; detail: string } {
+  if (globalStack.includes(id)) {
+    return { met: false, traces: [], detail: `cycle detected: ${[...globalStack, id].join(' -> ')}` };
+  }
+  const global = context.index.one(id, 'global_requirement');
+  if (!global) return { met: false, traces: [], detail: `global requirement ${id} not found` };
+  const evaluated = evaluateList(
+    context,
+    asObjectArray(global.value.requireds),
+    `${global.path}/requireds`,
+    [...globalStack, id],
+  );
+  return { met: evaluated.met, traces: evaluated.traces, detail: `global requirement ${id}` };
+}
+
+const CUSTOM_TOKEN = /\{([^:{}]+):([^{}]+)\}/g;
+
+function customExpression(context: EvaluationContext, source: string, globalStack: string[]): string {
+  return source.replace(CUSTOM_TOKEN, (_match, kind: string, id: string) => {
+    switch (kind) {
+      case 'point': {
+        if (context.index.one(id, 'point')) return `${pointValue(context, id)}`;
+        break;
+      }
+      case 'choice': {
+        if (entityValue(context, id, ['choice', 'selectable_addon'])) return `${choiceValue(context, id)}`;
+        break;
+      }
+      case 'row': {
+        if (entityValue(context, id, ['row', 'backpack_row'])) return `${context.state.rowSelections[id] ?? 0}`;
+        break;
+      }
+      case 'word': {
+        if (context.index.one(id, 'word')) return `"${context.state.words[id] ?? ''}"`;
+        break;
+      }
+      case 'variable': {
+        if (context.index.one(id, 'variable')) return `${Number(context.state.variables[id] === true)}`;
+        break;
+      }
+      case 'req': {
+        if (context.index.one(id, 'global_requirement')) {
+          return `${Number(globalRequirementMet(context, id, globalStack).met)}`;
+        }
+        break;
+      }
+    }
+    return '0';
+  });
+}
+
+function wordMatches(context: EvaluationContext, requirement: JsonObject): { matched: boolean; detail: string } {
+  const id = asString(requirement.reqId);
+  if (!context.index.one(id, 'word')) return { matched: false, detail: `word ${id} not found` };
+  const current = context.state.words[id] ?? '';
+  const expected = asObjectArray(requirement.orRequired)
+    .map((item) => item.req)
+    .filter((item) => item !== undefined);
+  return {
+    matched: expected.some((item) => item === current),
+    detail: `${id}=${JSON.stringify(current)}`,
+  };
+}
+
 function evaluateOne(
-  project: JsonObject,
+  context: EvaluationContext,
   requirement: JsonObject,
   path: string,
-  state: RuntimeState,
   globalStack: string[],
 ): RequirementTrace {
-  const index = new ModelIndex(project);
   const type = asString(requirement.type);
   const required = requirement.required !== false;
   const children = asObjectArray(requirement.requireds).map((child, childIndex) =>
-    evaluateOne(project, child, `${path}/requireds/${childIndex}`, state, globalStack)
+    evaluateOne(context, child, `${path}/requireds/${childIndex}`, globalStack)
   );
   let result = false;
   let detail = '';
 
+  const evaluateAlternatives = (): RequirementTrace[] => {
+    const alternatives = asObjectArray(requirement.orRequireds).map((child, childIndex) =>
+      evaluateOne(context, child, `${path}/orRequireds/${childIndex}`, globalStack)
+    );
+    children.push(...alternatives);
+    return alternatives;
+  };
+
   if (required) {
     switch (type) {
       case 'id': {
-        const [id = '', countText = '1'] = asString(requirement.reqId).split('/ON#');
-        const count = Number(countText);
-        result = (state.selected[id] ?? 0) >= (Number.isFinite(count) ? count : 1);
-        detail = `${id} selected ${state.selected[id] ?? 0} time(s)`;
+        const [id = '', countText = '0'] = asString(requirement.reqId).split('/ON#');
+        const count = Number.parseInt(countText, 10);
+        const current = context.state.selected[id] ?? 0;
+        result = count > 0 ? current >= count : current > 0;
+        detail = `${id} selected ${current} time(s)`;
         break;
       }
-      case 'points': {
-        const id = asString(requirement.reqId);
-        const current = state.points[id];
-        result = current !== undefined && compare(
-          current,
-          asNumber(requirement.reqPoints),
-          asString(requirement.operator, '1'),
-        );
-        detail = `${id}=${String(current)} compared with ${asNumber(requirement.reqPoints)}`;
+      case 'points':
+      case 'pointCompare':
+      case 'choice':
+      case 'selFromGroups':
+      case 'selFromRows':
+      case 'selFromWhole': {
+        const source = comparisonSource(context, requirement);
+        const target = comparisonTarget(context, requirement, 'reqId1', 'reqPoints');
+        const operations = asObjectArray(requirement.more).map((operand) => ({
+          operator: asString(operand.operator, '1') || '1',
+          value: comparisonTarget(context, operand, 'id', 'points').value,
+          priority: asNumber(operand.priority, 1),
+        }));
+        const computed = arithmetic(target.value, operations);
+        result = compare(source.value, computed, asString(requirement.operator));
+        detail = `${source.label}=${source.value} compared with ${target.label}`
+          + (operations.length > 0 ? ` -> computed ${computed}` : '');
         break;
       }
       case 'or': {
-        const alternatives = asObjectArray(requirement.orRequireds).map((child, childIndex) =>
-          evaluateOne(project, child, `${path}/orRequireds/${childIndex}`, state, globalStack)
-        );
-        children.push(...alternatives);
+        const alternatives = evaluateAlternatives();
         const met = alternatives.filter((item) => item.result).length;
         const threshold = asNumber(requirement.orNum, 1);
         result = met >= threshold;
         detail = `${met} of ${alternatives.length} met; need ${threshold}`;
         break;
       }
-      case 'pointCompare': {
-        const leftId = asString(requirement.reqId);
-        const rightId = asString(requirement.reqId1);
-        const left = state.points[leftId];
-        const right = state.points[rightId];
-        const operations = asObjectArray(requirement.more).map((operation) => {
-          const id = asString(operation.id);
-          return {
-            operator: asString(operation.operator, '1'),
-            value: id ? (state.points[id] ?? 0) : asNumber(operation.points),
-            priority: asNumber(operation.priority, 1),
-          };
-        });
-        const computed = arithmetic(right ?? 0, operations);
-        result = left !== undefined
-          && right !== undefined
-          && compare(left, computed, asString(requirement.operator));
-        detail = `${leftId}=${String(left)} compared with computed ${computed}`;
-        break;
-      }
-      case 'selFromGroups': {
-        const groupIds = asArray(requirement.selGroups).filter((id): id is string => typeof id === 'string');
-        let count = 0;
-        for (const groupId of groupIds) {
-          const group = index.one(groupId, 'group');
-          for (const id of asArray(group?.value.elements).filter((item): item is string => typeof item === 'string')) {
-            if ((state.selected[id] ?? 0) > 0) count += 1;
-          }
-        }
-        result = selectionCompare(
-          count,
-          asNumber(requirement.selNum, 1),
-          asString(requirement.selFromOperators, '1'),
-        );
-        detail = `${count} selected entities in ${groupIds.length} group(s)`;
-        break;
-      }
-      case 'selFromRows': {
-        const rowIds = asArray(requirement.selRows).filter((id): id is string => typeof id === 'string');
-        const count = rowIds.reduce((total, id) => total + (state.rowSelections[id] ?? 0), 0);
-        result = selectionCompare(
-          count,
-          asNumber(requirement.selNum, 1),
-          asString(requirement.selFromOperators, '1'),
-        );
-        detail = `${count} selected entities in ${rowIds.length} row(s)`;
-        break;
-      }
-      case 'selFromWhole': {
-        const count = (index.byType.get('row') ?? [])
-          .reduce((total, row) => total + (state.rowSelections[row.id] ?? 0), 0);
-        result = selectionCompare(
-          count,
-          asNumber(requirement.selNum, 1),
-          asString(requirement.selFromOperators, '1'),
-        );
-        detail = `${count} selected entities in all rows`;
-        break;
-      }
       case 'gid': {
-        const id = asString(requirement.reqId);
-        if (globalStack.includes(id)) {
-          result = false;
-          detail = `cycle detected: ${[...globalStack, id].join(' -> ')}`;
-        } else {
-          const global = index.one(id, 'global_requirement');
-          if (global) {
-            const evaluated = evaluateList(
-              project,
-              asObjectArray(global.value.requireds),
-              `${global.path}/requireds`,
-              state,
-              [...globalStack, id],
-            );
-            children.push(...evaluated.traces);
-            result = evaluated.met;
-            detail = `global requirement ${id}`;
-          } else {
-            detail = `global requirement ${id} not found`;
-          }
-        }
+        const global = globalRequirementMet(context, asString(requirement.reqId), globalStack);
+        children.push(...global.traces);
+        result = global.met;
+        detail = global.detail;
         break;
       }
       case 'word': {
-        const id = asString(requirement.reqId);
-        const expected = new Set(
-          asObjectArray(requirement.orRequired)
-            .map((item) => asString(item.req))
-            .filter(Boolean),
-        );
-        result = expected.has(state.words[id] ?? '');
-        detail = `${id}=${JSON.stringify(state.words[id] ?? '')}`;
+        const word = wordMatches(context, requirement);
+        result = word.matched;
+        detail = word.detail;
+        break;
+      }
+      case 'custom': {
+        const expression = customExpression(context, asString(requirement.reqId), globalStack);
+        try {
+          const value = evaluate(expression);
+          result = Boolean(value);
+          detail = `${expression} => ${JSON.stringify(value)}`;
+        } catch (error) {
+          result = false;
+          detail = `${expression} failed: ${error instanceof Error ? error.message : String(error)}`;
+        }
         break;
       }
       default:
@@ -289,33 +400,44 @@ function evaluateOne(
   } else {
     switch (type) {
       case 'id': {
-        const [id = '', countText = '1'] = asString(requirement.reqId).split('/ON#');
-        const count = Number(countText);
-        result = (state.selected[id] ?? 0) < (Number.isFinite(count) ? count : 1);
-        detail = `${id} not selected at required count`;
+        const [id = '', countText = '0'] = asString(requirement.reqId).split('/ON#');
+        const count = Number.parseInt(countText, 10);
+        const current = context.state.selected[id] ?? 0;
+        result = !(count > 0 ? current >= count : current > 0);
+        detail = `${id} selected ${current} time(s); must not be`;
         break;
       }
       case 'or': {
-        const alternatives = asObjectArray(requirement.orRequireds).map((child, childIndex) =>
-          evaluateOne(project, child, `${path}/orRequireds/${childIndex}`, state, globalStack)
-        );
-        children.push(...alternatives);
-        const met = alternatives.filter((item) => item.result).length;
-        const threshold = asNumber(requirement.orNum, 1);
-        result = met < alternatives.length - threshold + 1;
-        detail = `${met} alternatives met under inverted X-of rule`;
+        if (Array.isArray(requirement.orRequireds)) {
+          const alternatives = evaluateAlternatives();
+          const met = alternatives.filter((item) => item.result).length;
+          const threshold = asNumber(requirement.orNum, 1);
+          result = met < alternatives.length - threshold + 1;
+          detail = `${met} alternatives met under inverted X-of rule`;
+          break;
+        }
+        const global = globalRequirementMet(context, asString(requirement.reqId), globalStack);
+        result = context.index.one(asString(requirement.reqId), 'global_requirement') ? !global.met : false;
+        detail = 'orRequireds is missing, so ICC Plus falls through to the global requirement branch';
         break;
       }
       case 'gid': {
-        const positive = { ...requirement, required: true };
-        const trace = evaluateOne(project, positive, path, state, globalStack);
-        children.push(...trace.children);
-        result = !trace.result;
-        detail = `inverted ${trace.detail}`;
+        const id = asString(requirement.reqId);
+        const global = globalRequirementMet(context, id, globalStack);
+        children.push(...global.traces);
+        result = context.index.one(id, 'global_requirement') ? !global.met : false;
+        detail = `inverted ${global.detail}`;
+        break;
+      }
+      case 'word': {
+        // ICC Plus v2.11 checks a False word requirement exactly like a True one.
+        const word = wordMatches(context, requirement);
+        result = word.matched;
+        detail = `${word.detail}; ICC Plus v2.11 does not invert False word requirements`;
         break;
       }
       default:
-        detail = `ICC Plus only defines negative semantics for id, or, and gid; ${type} is false`;
+        detail = `ICC Plus only defines negative semantics for id, or, gid, and word; ${type} is false`;
     }
   }
 
@@ -323,17 +445,19 @@ function evaluateOne(
 }
 
 function evaluateList(
-  project: JsonObject,
+  context: EvaluationContext,
   requirements: JsonObject[],
   basePath: string,
-  state: RuntimeState,
   globalStack: string[],
 ): { met: boolean; traces: RequirementTrace[] } {
   let met = true;
   const traces: RequirementTrace[] = [];
   for (let index = 0; index < requirements.length; index += 1) {
-    const requirement = requirements[index]!;
-    const trace = evaluateOne(project, requirement, `${basePath}/${index}`, state, globalStack);
+    const path = `${basePath}/${index}`;
+    const requirement = cloneJson(requirements[index]!);
+    const migration = applyViewerLoadMigration(requirement, path);
+    const trace = evaluateOne(context, requirement, path, globalStack);
+    if (migration.length > 0) trace.loadMigration = migration.map(formatLoadMigrationChange);
     traces.push(trace);
     const prerequisitePrefix = `${trace.path}/requireds/`;
     const prerequisitesMet = trace.children
@@ -354,7 +478,8 @@ export function evaluateRequirements(
   basePath = '/requirements',
 ): RequirementEvaluation {
   const state = buildState(project, suppliedState);
-  const result = evaluateList(project, requirements, basePath, state, []);
+  const context: EvaluationContext = { project, index: new ModelIndex(project), state };
+  const result = evaluateList(context, requirements, basePath, []);
   return { ...result, state };
 }
 
