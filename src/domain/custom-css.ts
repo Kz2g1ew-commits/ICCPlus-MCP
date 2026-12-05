@@ -267,7 +267,12 @@ function extractViewerClasses(): Map<string, CssSourceEvidence[]> {
     if (
       !component.file.startsWith(VIEWER_PREFIX)
       || !component.file.endsWith('.svelte')
-      || !(component.file === VIEWER_PREFIX + 'App.svelte' || component.file.includes('/viewer/'))
+      || !(
+        component.file === VIEWER_PREFIX + 'App.svelte'
+        || component.file.includes('/viewer/')
+        // v2.11 moved the row, choice, addon, score, and requirement markup to lib/shared.
+        || component.file.includes('/shared/')
+      )
     ) continue;
     for (const match of component.source.matchAll(/\bclass\s*=\s*"([^"]*)"/g)) {
       const content = normalizeDynamicClass(match[1] ?? '');

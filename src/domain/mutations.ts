@@ -158,10 +158,11 @@ const ARRAY_REFERENCE_FIELDS = new Set([
   'discountRows', 'discountChoices', 'discountGroups', 'discountPointTypes',
   'hiddenContentsRow', 'idOfAllowChoice', 'pointTypeToMultiply',
   'pointTypeToDivide', 'pointTypeToSet', 'changedVariables', 'linkedObjects',
-  'appliedDisChoices', 'activatedRandom',
+  'appliedDisChoices', 'activatedRandom', 'selTargets',
 ]);
 const NESTED_ARRAY_REFERENCE_FIELDS = new Set(['activatedRandomMul']);
-const OBJECT_ID_REFERENCE_CONTAINERS = new Set(['discounts', 'templateStack', 'widthStack']);
+// `more` holds v2.11 comparison operands whose id is a point or choice id.
+const OBJECT_ID_REFERENCE_CONTAINERS = new Set(['discounts', 'templateStack', 'widthStack', 'more']);
 const SCALAR_REFERENCE_FIELDS = new Set([
   'parentId', 'reqId', 'reqId1', 'reqId2', 'reqId3', 'activatedId',
   'resultGroupId', 'buttonId', 'pointTypeRandom', 'multipleScoreId',
@@ -177,6 +178,14 @@ function replaceReferenceToken(value: string, from: string, to: string): string 
   if (value.startsWith(`${from}/ON#`)) return `${to}${value.slice(from.length)}`;
   if (value.startsWith(`${from}/RON#`)) return `${to}${value.slice(from.length)}`;
   return value;
+}
+
+// Custom requirement expressions reference state as {point:ID}, {choice:ID},
+// {row:ID}, {word:ID}, {variable:ID}, and {req:ID}.
+function rewriteCustomExpression(expression: string, from: string, to: string): string {
+  return expression.replace(/\{([^:{}]+):([^{}]+)\}/g, (match, kind: string, id: string) =>
+    id === from ? `{${kind}:${to}}` : match
+  );
 }
 
 export function rewriteReferences(value: JsonValue, from: string, to: string, parentKey = ''): void {
@@ -204,7 +213,9 @@ export function rewriteReferences(value: JsonValue, from: string, to: string, pa
   }
   if (!isJsonObject(value)) return;
   for (const [key, child] of Object.entries(value)) {
-    if (
+    if (key === 'reqId' && typeof child === 'string' && value.type === 'custom') {
+      value[key] = rewriteCustomExpression(child, from, to);
+    } else if (
       key === 'id'
       && typeof child === 'string'
       && OBJECT_ID_REFERENCE_CONTAINERS.has(parentKey)
@@ -242,11 +253,6 @@ function rewritePointReferences(project: JsonObject, from: string, to: string): 
     if (type !== 'pointCompare') continue;
     for (const property of ['reqId', 'reqId1']) {
       if (asString(requirement.value[property]) === from) requirement.value[property] = to;
-    }
-    const more = requirement.value.more;
-    if (!Array.isArray(more)) continue;
-    for (const item of more) {
-      if (isJsonObject(item) && asString(item.id) === from) item.id = to;
     }
   }
 }

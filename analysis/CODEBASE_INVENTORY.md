@@ -1,228 +1,248 @@
-# ICC Plus v2.10.14 codebase inventory
+# ICC Plus v2.11.2 codebase inventory
 
-This inventory is generated from commit `21d340238fa16f4e66a61727f797d334b0486fda`.
+This inventory is generated from commit `fd308460ee9196777c651c6fa1d90eb494f4b67e`.
 It is evidence for MCP model coverage; `src/generated/source-analysis.json` contains
 the field-level occurrence map and UI strings.
 
 ## Coverage
 
-- Audited authored code/text files: 301
-- Creator TypeScript/Svelte files: 168
-- Exact audited source bytes: 3660555
-- Deployment files: 76
-- Deployment bytes: 25151025
+- Audited authored code/text files: 308
+- Creator TypeScript/Svelte files: 169
+- Exact audited source bytes: 3586646
+- Deployment files: 75
+- Deployment bytes: 24921100
 - Upstream third-party packages with license metadata: 209
-- Declared model types: 59
-- Unique model fields: 903
-- Fields referenced by implementation code: 901
-- Store functions: 191
-- Exported store functions: 100
-- Named source functions/methods: 2074
-- Exported source functions: 246
+- Declared model types: 62
+- Unique model fields: 916
+- Fields referenced by implementation code: 913
+- Store functions: 212
+- Exported store functions: 107
+- Named source functions/methods: 2108
+- Exported source functions: 256
 
 ## State engine functions
 
 | Function | Visibility | Async | Evidence |
 | --- | --- | --- | --- |
-| `getRows` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:868` |
-| `getChoices` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:871` |
-| `getBackpackRows` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:874` |
-| `getBackpackChoices` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:877` |
-| `getGroups` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:880` |
-| `getPointTypes` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:883` |
-| `getVariables` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:886` |
-| `getWords` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:889` |
-| `getGlobalRequirement` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:892` |
-| `getDesignGroups` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:895` |
-| `getSelectables` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:898` |
-| `getBackpackSelectables` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:901` |
-| `getSearchables` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:904` |
-| `getSoundEffects` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:907` |
-| `createCyoaPlusDB` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:912` |
-| `getOldDB` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:936` |
-| `getDB` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:944` |
-| `delay` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:1190` |
-| `autoSave` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:1217` |
-| `buildAutoSave` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:1269` |
-| `saveToSlot` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:1317` |
-| `deleteSlot` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:1340` |
-| `loadFromSlot` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:1363` |
-| `getOldAutoSave` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:1373` |
-| `setOldSave` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:1422` |
-| `initStoreSaves` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:1440` |
-| `initBuildSaves` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:1492` |
-| `getSelectedObjectId` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1535` |
-| `getTimestamp` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1614` |
-| `getPointTypeLabel` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1625` |
-| `getChoiceLabel` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1632` |
-| `getGroupLabel` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1644` |
-| `getRowLabel` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1651` |
-| `getGlobalReqLabel` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1661` |
-| `getDesignLabel` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1668` |
-| `getSfxLabel` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1675` |
-| `getReqText` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:1682` |
-| `getChoiceTitle` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1758` |
-| `checkInitId` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:1765` |
-| `generateId` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1768` |
-| `objectWidthToNum` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1784` |
-| `widthToNum` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1801` |
-| `fixedWidth` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1824` |
-| `checkWordChange` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:1842` |
-| `getCombinedRegex` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:1850` |
-| `replaceText` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1857` |
-| `getStyling` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1884` |
-| `checkDupId` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1975` |
-| `checkPointEnable` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1982` |
-| `checkActivated` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1999` |
-| `getPriority` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:2008` |
-| `evaluateNode` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:2020` |
-| `checkReq` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:2036` |
-| `checkRequirements` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:2239` |
-| `wrapYoutubePlayer` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:2257` |
-| `wrapAudioPlayer` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:2295` |
-| `createAudioPlayer` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:2374` |
-| `retryAudioPlayer` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:2386` |
-| `bgmFadeIn` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:2396` |
-| `bgmPlay` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:2397` |
-| `playProc` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:2405` |
-| `bgmFadeOut` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:2516` |
-| `playBgm` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:2581` |
-| `loadYouTubeAPI` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:2658` |
-| `initYoutubePlayer` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:2670` |
-| `base64ToArrayBuffer` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:2699` |
-| `getCtx` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:2709` |
-| `initSfx` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:2713` |
-| `loadSfx` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:2726` |
-| `playSfx` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:2733` |
-| `playSfxOnSelect` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:2752` |
-| `playSfxOnDeselect` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:2783` |
-| `initStyling` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:2814` |
-| `calcStackDiscount` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:2847` |
-| `deleteDiscount` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:2857` |
-| `emptyDiscount` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:2880` |
-| `fillDiscount` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:2998` |
-| `deselectDiscount` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:3112` |
-| `selectDiscount` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:3264` |
-| `expDiscount` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:3405` |
-| `checkPoints` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:3422` |
-| `checkAddons` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:3755` |
-| `setScoreValue` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:3786` |
-| `cleanActivated` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:3842` |
-| `deselectProc` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:3845` |
-| `clearProc` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:3870` |
-| `selectForceActivate` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:4215` |
-| `deselectTempActivate` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:4251` |
-| `deselectForceActivate` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:4278` |
-| `selectForceRandomActivate` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:4341` |
-| `removeCount` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:4419` |
-| `addCount` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:4476` |
-| `updateCount` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:4544` |
-| `deselectUpdateScore` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:4594` |
-| `selectUpdateScore` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:5016` |
-| `activateTempChoices` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:5472` |
-| `clearWordDialog` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:5513` |
-| `clearImgDialog` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:5524` |
-| `openWordDialog` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:5532` |
-| `openImgDialog` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:5556` |
-| `delayProc` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:5577` |
-| `cancelDelayProc` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:5581` |
-| `deselectDiscountOther` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:5586` |
-| `selectDiscountOther` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:5631` |
-| `deselectCalculateScore` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:5676` |
-| `selectCalculateScore` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:5766` |
-| `deselectActivateOther` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:5840` |
-| `selectActivateOther` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:5923` |
-| `selectDeactivateOther` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:5972` |
-| `deselectMissingReq` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:6031` |
-| `deselectModifyPoint` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:6078` |
-| `selectModifyPoint` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:6248` |
-| `setVariables` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:6336` |
-| `addAllowedChoice` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:6359` |
-| `deselectEffectProc` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:6394` |
-| `selectEffectProc` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:6621` |
-| `deselectHideContent` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:6807` |
-| `selectHideContent` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:6853` |
-| `selectScroll` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:6900` |
-| `checkAddonDeselectable` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:6945` |
-| `checkDeselectable` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:6975` |
-| `checkSelectable` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:6984` |
-| `deselectObject` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:7082` |
-| `selectObject` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:7286` |
-| `selectedOneMore` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:7551` |
-| `selectedOneLess` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:7869` |
-| `updateScores` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:8103` |
-| `selectObjectL` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:8363` |
-| `selectedOneMoreL` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:8652` |
-| `selectedOneLessL` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:8962` |
-| `activateProc` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:9014` |
-| `loadActivated` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:9065` |
-| `duplicateRow` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:9069` |
-| `getDataURL` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:9350` |
-| `isDataURL` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:9354` |
-| `removeNulls` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:9606` |
-| `initFilterStyling` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:9623` |
-| `initPrivateStyling` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:9644` |
-| `loadFromDisk` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:9794` |
-| `exportData` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:9886` |
-| `importRequirement` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:9909` |
-| `importChoice` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:9935` |
-| `importData` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:10020` |
-| `getMimeFromBlob` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:10435` |
-| `compareVersion` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:10445` |
-| `initializeApp` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:10470` |
-| `replaceFields` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:11444` |
-| `replaceImages` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:11457` |
-| `waitForImagesToLoad` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:11536` |
-| `forceEagerImageLoading` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:11548` |
-| `copyComputedStyles` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:11558` |
-| `deepCopyStyles` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:11569` |
-| `waitForBorderImagesToLoad` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:11579` |
-| `waitForRenderFrames` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:11602` |
-| `next` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:11605` |
-| `downloadAsImage` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:11612` |
-| `isMediaSupport` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:11761` |
-| `toggleTheme` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:11771` |
-| `setShortcut` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:11813` |
-| `applyTemplate` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:11831` |
-| `revertTemplate` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:11839` |
-| `applyWidth` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:11853` |
-| `revertWidth` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:11863` |
-| `getDate` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:11879` |
-| `scrollToLastRow` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:11890` |
-| `tryScroll` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:11895` |
-| `applyCustomCSS` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:11909` |
-| `hexToRgba` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:11928` |
-| `rgbToHex` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:11939` |
-| `toggleAltMenu` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:11950` |
-| `removeAnchor` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:11954` |
-| `pasteObject` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:11964` |
-| `clearClipboard` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:12094` |
-| `closestByClassPrefix` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:12127` |
-| `copyObject` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:12143` |
-| `copyScores` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:12162` |
-| `pasteScore` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:12179` |
-| `copyAddons` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:12194` |
-| `pasteAddon` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:12210` |
-| `copyRequireds` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:12253` |
-| `pasteRequired` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:12269` |
-| `copyGroups` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:12282` |
-| `pasteGroup` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:12297` |
-| `copyDesignGroups` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:12315` |
-| `pasteDesignGroup` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:12330` |
-| `choiceContext` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:12348` |
-| `requiredContext` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:12369` |
-| `scoreContext` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:12390` |
-| `addonContext` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:12411` |
-| `groupContext` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:12432` |
-| `dGroupContext` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:12449` |
+| `getSearchables` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:827` |
+| `createCyoaPlusDB` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:835` |
+| `getOldDB` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:860` |
+| `getDB` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:869` |
+| `delay` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1116` |
+| `buildAutoSave` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:1144` |
+| `saveToSlot` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:1193` |
+| `deleteSlot` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:1217` |
+| `loadFromSlot` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:1241` |
+| `initBuildSaves` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:1252` |
+| `getSelectedObjectId` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1296` |
+| `getTimestamp` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1376` |
+| `getChoiceLabel` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1388` |
+| `getReqText` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:1401` |
+| `getChoiceTitle` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1492` |
+| `checkInitId` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:1500` |
+| `generateId` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1504` |
+| `objectWidthToNum` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1521` |
+| `widthToNum` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1539` |
+| `fixedWidth` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1563` |
+| `checkWordChange` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:1583` |
+| `getCombinedRegex` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:1592` |
+| `replaceText` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1600` |
+| `getStyling` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1628` |
+| `checkDupId` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1720` |
+| `checkPointEnable` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1728` |
+| `checkActivated` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1746` |
+| `getPriority` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:1756` |
+| `evaluateNode` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:1769` |
+| `getMoreValue` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:1786` |
+| `checkReq` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:1841` |
+| `checkRequirements` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:2041` |
+| `wrapYoutubePlayer` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:2061` |
+| `wrapAudioPlayer` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:2100` |
+| `createAudioPlayer` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:2180` |
+| `retryAudioPlayer` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:2193` |
+| `bgmFadeIn` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:2204` |
+| `bgmPlay` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:2205` |
+| `playProc` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:2213` |
+| `bgmFadeOut` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:2325` |
+| `playBgm` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:2391` |
+| `loadYouTubeAPI` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:2469` |
+| `initYoutubePlayer` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:2482` |
+| `base64ToArrayBuffer` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:2513` |
+| `getCtx` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:2524` |
+| `initSfx` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:2529` |
+| `loadSfx` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:2543` |
+| `playSfx` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:2551` |
+| `playSfxOnSelect` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:2571` |
+| `playSfxOnDeselect` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:2603` |
+| `initStyling` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:2635` |
+| `calcStackDiscount` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:2669` |
+| `deleteDiscount` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:2680` |
+| `emptyDiscount` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:2704` |
+| `fillDiscount` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:2823` |
+| `deselectDiscount` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:2938` |
+| `selectDiscount` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:3091` |
+| `expDiscount` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:3234` |
+| `checkPoints` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:3252` |
+| `checkAddons` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:3586` |
+| `setScoreValue` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:3618` |
+| `cleanActivated` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:3675` |
+| `deselectProc` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:3678` |
+| `clearProc` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:3703` |
+| `selectForceActivate` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:4048` |
+| `deselectTempActivate` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:4119` |
+| `deselectForceActivate` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:4146` |
+| `selectForceRandomActivate` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:4215` |
+| `removeCount` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:4293` |
+| `addCount` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:4350` |
+| `updateCount` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:4418` |
+| `deselectUpdateScore` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:4468` |
+| `selectUpdateScore` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:4892` |
+| `registerPendingDeselect` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:5358` |
+| `cancelPendingDeselect` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:5364` |
+| `releasePendingDeselect` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:5375` |
+| `registerPendingForcedDeselect` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:5379` |
+| `releasePendingForcedDeselect` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:5401` |
+| `cancelPendingForcedDeselect` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:5423` |
+| `registerPendingForcedSelection` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:5450` |
+| `releasePendingForcedSelection` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:5476` |
+| `cancelPendingForcedSelection` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:5498` |
+| `runDetachedChoiceTask` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:5518` |
+| `isSameTempActivationRequest` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:5524` |
+| `beginSelectionMutation` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:5534` |
+| `waitForSelectionDelay` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:5538` |
+| `endSelectionMutation` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:5551` |
+| `activateTempChoices` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:5569` |
+| `clearWordDialog` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:5669` |
+| `clearImgDialog` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:5680` |
+| `openWordDialog` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:5688` |
+| `openImgDialog` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:5712` |
+| `delayProc` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:5733` |
+| `cancelDelayProc` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:5752` |
+| `deselectDiscountOther` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:5757` |
+| `selectDiscountOther` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:5802` |
+| `deselectCalculateScore` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:5847` |
+| `selectCalculateScore` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:5937` |
+| `deselectActivateOther` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:6011` |
+| `selectActivateOther` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:6147` |
+| `selectDeactivateOther` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:6216` |
+| `deselectMissingReq` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:6275` |
+| `deselectModifyPoint` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:6322` |
+| `selectModifyPoint` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:6492` |
+| `setVariables` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:6580` |
+| `addAllowedChoice` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:6603` |
+| `deselectEffectProc` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:6638` |
+| `selectEffectProc` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:6865` |
+| `deselectHideContent` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:7051` |
+| `selectHideContent` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:7097` |
+| `selectScroll` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:7144` |
+| `checkAddonDeselectable` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:7189` |
+| `checkDeselectable` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:7219` |
+| `checkSelectable` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:7228` |
+| `addTempActivationRequest` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:7325` |
+| `applyForcedActivation` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:7344` |
+| `deselectObject` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:7357` |
+| `selectObject` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:7577` |
+| `selectedOneMore` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:7840` |
+| `selectedOneLess` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:8173` |
+| `updateScores` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:8415` |
+| `selectObjectL` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:8676` |
+| `selectedOneMoreL` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:8969` |
+| `selectedOneLessL` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:9283` |
+| `activateProc` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:9336` |
+| `loadActivated` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:9388` |
+| `duplicateRow` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:9393` |
+| `getDataURL` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:9675` |
+| `isDataURL` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:9680` |
+| `removeNulls` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:9970` |
+| `initFilterStyling` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:9988` |
+| `initPrivateStyling` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:10010` |
+| `compareVersion` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:10161` |
+| `migrateReq` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:10187` |
+| `migrateComparison` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:10188` |
+| `initializeApp` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:10248` |
+| `waitForImagesToLoad` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:11228` |
+| `forceEagerImageLoading` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:11240` |
+| `waitForBorderImagesToLoad` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:11250` |
+| `waitForRenderFrames` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:11274` |
+| `next` | internal | no | `ICCPlus/src/lib/store/store.svelte.ts:11277` |
+| `findUnexportableImageUrls` | internal | yes | `ICCPlus/src/lib/store/store.svelte.ts:11285` |
+| `downloadAsImage` | public | yes | `ICCPlus/src/lib/store/store.svelte.ts:11311` |
+| `isMediaSupport` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:11474` |
+| `toggleTheme` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:11485` |
+| `applyTemplate` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:11528` |
+| `revertTemplate` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:11537` |
+| `applyWidth` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:11552` |
+| `revertWidth` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:11563` |
+| `applyCustomCSS` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:11579` |
+| `hexToRgba` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:11600` |
+| `closestByClassPrefix` | public | no | `ICCPlus/src/lib/store/store.svelte.ts:11611` |
+| `getRows` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:52` |
+| `getChoices` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:55` |
+| `getBackpackRows` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:58` |
+| `getBackpackChoices` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:61` |
+| `getGroups` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:64` |
+| `getPointTypes` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:67` |
+| `getVariables` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:70` |
+| `getWords` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:73` |
+| `getGlobalRequirement` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:76` |
+| `getDesignGroups` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:79` |
+| `getSelectables` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:82` |
+| `getBackpackSelectables` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:85` |
+| `getChoicesAndVariables` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:88` |
+| `getSoundEffects` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:91` |
+| `autoSave` | public | yes | `ICCPlus/src/lib/store/editor.svelte.ts:95` |
+| `getOldAutoSave` | internal | yes | `ICCPlus/src/lib/store/editor.svelte.ts:147` |
+| `setOldSave` | internal | yes | `ICCPlus/src/lib/store/editor.svelte.ts:196` |
+| `initStoreSaves` | public | yes | `ICCPlus/src/lib/store/editor.svelte.ts:214` |
+| `getPointTypeLabel` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:266` |
+| `getGroupLabel` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:273` |
+| `getRowLabel` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:280` |
+| `getGlobalReqLabel` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:290` |
+| `getDesignLabel` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:297` |
+| `getSfxLabel` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:304` |
+| `getWordLabel` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:311` |
+| `getChoiceAndVariableLabel` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:318` |
+| `loadFromDisk` | public | yes | `ICCPlus/src/lib/store/editor.svelte.ts:335` |
+| `exportData` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:427` |
+| `importRequirement` | internal | no | `ICCPlus/src/lib/store/editor.svelte.ts:451` |
+| `importChoice` | internal | no | `ICCPlus/src/lib/store/editor.svelte.ts:477` |
+| `importData` | public | yes | `ICCPlus/src/lib/store/editor.svelte.ts:562` |
+| `getMimeFromBlob` | internal | no | `ICCPlus/src/lib/store/editor.svelte.ts:1029` |
+| `replaceFields` | internal | no | `ICCPlus/src/lib/store/editor.svelte.ts:1039` |
+| `replaceImages` | internal | no | `ICCPlus/src/lib/store/editor.svelte.ts:1052` |
+| `setShortcut` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:1132` |
+| `getDate` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:1151` |
+| `scrollToLastRow` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:1163` |
+| `tryScroll` | internal | no | `ICCPlus/src/lib/store/editor.svelte.ts:1168` |
+| `rgbToHex` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:1183` |
+| `toggleAltMenu` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:1195` |
+| `removeAnchor` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:1200` |
+| `pasteObject` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:1211` |
+| `clearClipboard` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:1342` |
+| `copyObject` | internal | no | `ICCPlus/src/lib/store/editor.svelte.ts:1376` |
+| `copyScores` | internal | no | `ICCPlus/src/lib/store/editor.svelte.ts:1395` |
+| `pasteScore` | internal | no | `ICCPlus/src/lib/store/editor.svelte.ts:1412` |
+| `copyAddons` | internal | no | `ICCPlus/src/lib/store/editor.svelte.ts:1427` |
+| `pasteAddon` | internal | no | `ICCPlus/src/lib/store/editor.svelte.ts:1443` |
+| `copyRequireds` | internal | no | `ICCPlus/src/lib/store/editor.svelte.ts:1486` |
+| `pasteRequired` | internal | no | `ICCPlus/src/lib/store/editor.svelte.ts:1502` |
+| `copyGroups` | internal | no | `ICCPlus/src/lib/store/editor.svelte.ts:1515` |
+| `pasteGroup` | internal | no | `ICCPlus/src/lib/store/editor.svelte.ts:1530` |
+| `copyDesignGroups` | internal | no | `ICCPlus/src/lib/store/editor.svelte.ts:1548` |
+| `pasteDesignGroup` | internal | no | `ICCPlus/src/lib/store/editor.svelte.ts:1563` |
+| `choiceContext` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:1581` |
+| `requiredContext` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:1602` |
+| `scoreContext` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:1623` |
+| `addonContext` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:1644` |
+| `groupContext` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:1665` |
+| `dGroupContext` | public | no | `ICCPlus/src/lib/store/editor.svelte.ts:1682` |
 
 ## All named source functions and methods
 
 | Symbol | Kind | Exported | Async | Evidence | Model fields |
 | --- | --- | --- | --- | --- | ---: |
-| `autoModeWatcher` | function | no | no | `ICCPlus/src/App.svelte:77` | 1 |
-| `handleWheel` | function | no | no | `ICCPlus/src/App.svelte:119` | 2 |
-| `getSelectedObjectName` | function | no | no | `ICCPlus/src/lib/creator/AppBuildForm.svelte:51` | 13 |
+| `autoModeWatcher` | function | no | no | `ICCPlus/src/App.svelte:78` | 1 |
+| `handleWheel` | function | no | no | `ICCPlus/src/App.svelte:120` | 2 |
 | `handleTab` | function | no | no | `ICCPlus/src/lib/creator/AppCustomCSS.svelte:60` | 1 |
 | `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppDesign.svelte:94` | 1 |
 | `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppDesign.svelte:98` | 1 |
@@ -236,7 +256,7 @@ the field-level occurrence map and UI strings.
 | `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppDesign.svelte:130` | 1 |
 | `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppDesign.svelte:134` | 1 |
 | `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppDesign.svelte:138` | 1 |
-| `exportDesign` | function | no | no | `ICCPlus/src/lib/creator/AppDesign.svelte:188` | 4 |
+| `exportDesign` | function | no | no | `ICCPlus/src/lib/creator/AppDesign.svelte:188` | 5 |
 | `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppFeature.svelte:67` | 1 |
 | `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppFeature.svelte:71` | 1 |
 | `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppFeature.svelte:75` | 1 |
@@ -249,247 +269,242 @@ the field-level occurrence map and UI strings.
 | `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppFeature.svelte:103` | 1 |
 | `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppFeature.svelte:107` | 1 |
 | `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppFeature.svelte:111` | 1 |
-| `saveProcess` | function | no | no | `ICCPlus/src/lib/creator/AppGlobalSettings.svelte:529` | 0 |
-| `importFont` | function | no | yes | `ICCPlus/src/lib/creator/AppGlobalSettings.svelte:536` | 8 |
-| `deleteFont` | function | no | no | `ICCPlus/src/lib/creator/AppGlobalSettings.svelte:614` | 3 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2008` | 0 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2012` | 0 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2016` | 3 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2020` | 0 |
-| `contextAction` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2021` | 2 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2025` | 0 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2030` | 0 |
-| `contextAction` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2031` | 1 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2035` | 0 |
-| `contextAction` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2036` | 2 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2040` | 4 |
-| `contextAction` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2041` | 1 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2045` | 2 |
-| `contextAction` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2046` | 1 |
-| `changeObjectId` | function | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2363` | 9 |
-| `createNewAddon` | function | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2400` | 23 |
-| `createNewScore` | function | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2418` | 14 |
-| `cloneObject` | function | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2432` | 25 |
-| `deleteGroup` | function | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2523` | 7 |
-| `deleteDesignGroup` | function | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2534` | 5 |
-| `deleteObject` | function | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2545` | 24 |
-| `deleteProc` | function | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2546` | 19 |
-| `deleteAddon` | function | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2619` | 6 |
-| `moveChoiceLeft` | function | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2637` | 3 |
-| `moveChoiceRight` | function | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2645` | 3 |
-| `setFilters` | function | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2653` | 82 |
-| `objectWidthClass` | function | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2766` | 8 |
-| `toggleAutoActive` | function | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2789` | 16 |
-| `handleCounter` | function | no | yes | `ICCPlus/src/lib/creator/AppObject.svelte:2815` | 11 |
-| `activateObject` | function | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2839` | 17 |
-| `toggleActive` | function | no | yes | `ICCPlus/src/lib/creator/AppObject.svelte:2876` | 9 |
-| `copyTooltip` | function | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:2901` | 5 |
+| `saveProcess` | function | no | no | `ICCPlus/src/lib/creator/AppGlobalSettings.svelte:530` | 0 |
+| `importFont` | function | no | yes | `ICCPlus/src/lib/creator/AppGlobalSettings.svelte:537` | 9 |
+| `deleteFont` | function | no | no | `ICCPlus/src/lib/creator/AppGlobalSettings.svelte:615` | 3 |
+| `objectWidthClass` | function | no | no | `ICCPlus/src/lib/creator/AppObject.svelte:42` | 8 |
 | `handleDndConsider` | function | no | no | `ICCPlus/src/lib/creator/AppObjectList.svelte:63` | 0 |
 | `handleDndFinalize` | function | no | no | `ICCPlus/src/lib/creator/AppObjectList.svelte:67` | 6 |
 | `scrollToObject` | function | no | no | `ICCPlus/src/lib/creator/AppObjectList.svelte:85` | 6 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObjectSettings.svelte:144` | 1 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObjectSettings.svelte:148` | 1 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObjectSettings.svelte:152` | 1 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObjectSettings.svelte:156` | 1 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObjectSettings.svelte:160` | 1 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObjectSettings.svelte:164` | 1 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObjectSettings.svelte:168` | 1 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObjectSettings.svelte:172` | 1 |
-| `removeInvalidStyles` | function | no | no | `ICCPlus/src/lib/creator/AppObjectSettings.svelte:227` | 11 |
-| `checkPrivateDesign` | function | no | no | `ICCPlus/src/lib/creator/AppObjectSettings.svelte:260` | 9 |
-| `exportDesign` | function | no | no | `ICCPlus/src/lib/creator/AppObjectSettings.svelte:271` | 3 |
-| `copyToAnotherRow` | function | no | no | `ICCPlus/src/lib/creator/AppObjectSettings.svelte:290` | 25 |
-| `cropChoice` | function | no | no | `ICCPlus/src/lib/creator/AppObjectSettings.svelte:377` | 6 |
-| `renderIcon` | function | no | no | `ICCPlus/src/lib/creator/AppPointBar.svelte:72` | 8 |
-| `beforeClose` | function | no | no | `ICCPlus/src/lib/creator/AppRequirement.svelte:150` | 1 |
-| `addNewRequired` | function | no | no | `ICCPlus/src/lib/creator/AppRequirement.svelte:155` | 25 |
-| `pasteRequired` | function | no | no | `ICCPlus/src/lib/creator/AppRequirement.svelte:207` | 8 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppRow.svelte:478` | 0 |
-| `contextAction` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppRow.svelte:479` | 2 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppRow.svelte:483` | 2 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppRow.svelte:487` | 2 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppRow.svelte:491` | 4 |
-| `contextAction` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppRow.svelte:492` | 0 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppRow.svelte:496` | 2 |
-| `deselectAll` | function | no | yes | `ICCPlus/src/lib/creator/AppRow.svelte:783` | 7 |
-| `changeRowId` | function | no | no | `ICCPlus/src/lib/creator/AppRow.svelte:812` | 7 |
-| `createNewObject` | function | no | no | `ICCPlus/src/lib/creator/AppRow.svelte:843` | 29 |
-| `createNewObjects` | function | no | no | `ICCPlus/src/lib/creator/AppRow.svelte:878` | 0 |
-| `reqContext` | function | no | no | `ICCPlus/src/lib/creator/AppRow.svelte:884` | 11 |
-| `copyRequireds` | function | no | no | `ICCPlus/src/lib/creator/AppRow.svelte:904` | 8 |
-| `pasteRequired` | function | no | no | `ICCPlus/src/lib/creator/AppRow.svelte:920` | 6 |
-| `objectWidthClass` | function | no | no | `ICCPlus/src/lib/creator/AppRow.svelte:932` | 6 |
-| `buttonActivate` | function | no | no | `ICCPlus/src/lib/creator/AppRow.svelte:954` | 38 |
-| `copyTooltip` | function | no | no | `ICCPlus/src/lib/creator/AppRow.svelte:1101` | 5 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObjectSettings.svelte:145` | 1 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObjectSettings.svelte:149` | 1 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObjectSettings.svelte:153` | 1 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObjectSettings.svelte:157` | 1 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObjectSettings.svelte:161` | 1 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObjectSettings.svelte:165` | 1 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObjectSettings.svelte:169` | 1 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppObjectSettings.svelte:173` | 1 |
+| `removeInvalidStyles` | function | no | no | `ICCPlus/src/lib/creator/AppObjectSettings.svelte:228` | 11 |
+| `checkPrivateDesign` | function | no | no | `ICCPlus/src/lib/creator/AppObjectSettings.svelte:261` | 9 |
+| `exportDesign` | function | no | no | `ICCPlus/src/lib/creator/AppObjectSettings.svelte:272` | 4 |
+| `copyToAnotherRow` | function | no | no | `ICCPlus/src/lib/creator/AppObjectSettings.svelte:291` | 25 |
+| `cropChoice` | function | no | no | `ICCPlus/src/lib/creator/AppObjectSettings.svelte:378` | 6 |
+| `beforeClose` | function | no | no | `ICCPlus/src/lib/creator/AppRequirement.svelte:188` | 1 |
+| `addNewRequired` | function | no | no | `ICCPlus/src/lib/creator/AppRequirement.svelte:193` | 26 |
+| `pasteRequired` | function | no | no | `ICCPlus/src/lib/creator/AppRequirement.svelte:246` | 8 |
+| `createNewObject` | function | no | no | `ICCPlus/src/lib/creator/AppRow.svelte:211` | 29 |
+| `objectWidthClass` | function | no | no | `ICCPlus/src/lib/creator/AppRow.svelte:246` | 6 |
 | `handleDndConsider` | function | no | no | `ICCPlus/src/lib/creator/AppRowList.svelte:68` | 0 |
 | `handleDndFinalize` | function | no | no | `ICCPlus/src/lib/creator/AppRowList.svelte:72` | 6 |
 | `scrollToRow` | function | no | no | `ICCPlus/src/lib/creator/AppRowList.svelte:90` | 7 |
 | `scrollToObject` | function | no | no | `ICCPlus/src/lib/creator/AppRowList.svelte:103` | 8 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:194` | 1 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:198` | 1 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:202` | 1 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:206` | 1 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:210` | 1 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:214` | 1 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:218` | 1 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:222` | 1 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:226` | 1 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:230` | 1 |
-| `removeInvalidStyles` | function | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:283` | 6 |
-| `checkPrivateDesign` | function | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:306` | 12 |
-| `exportDesign` | function | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:319` | 4 |
-| `sortObjects` | function | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:338` | 6 |
-| `mergeRow` | function | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:377` | 5 |
-| `copyObjects` | function | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:397` | 19 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppSaveLoad.svelte:144` | 0 |
-| `beforeClosed` | function | no | no | `ICCPlus/src/lib/creator/AppSaveLoad.svelte:165` | 1 |
-| `addImage` | function | no | no | `ICCPlus/src/lib/creator/AppSaveLoad.svelte:170` | 0 |
-| `viewerImgSeparation` | function | no | no | `ICCPlus/src/lib/creator/AppSaveLoad.svelte:182` | 3 |
-| `imageSeparation` | function | no | no | `ICCPlus/src/lib/creator/AppSaveLoad.svelte:200` | 20 |
-| `exportZip` | function | no | no | `ICCPlus/src/lib/creator/AppSaveLoad.svelte:497` | 9 |
-| `exportWithViewer` | function | no | yes | `ICCPlus/src/lib/creator/AppSaveLoad.svelte:529` | 25 |
-| `getMime` | function | no | no | `ICCPlus/src/lib/creator/AppSaveLoad.svelte:651` | 2 |
-| `getExt` | function | no | no | `ICCPlus/src/lib/creator/AppSaveLoad.svelte:657` | 0 |
-| `loadApp` | function | no | yes | `ICCPlus/src/lib/creator/AppSaveLoad.svelte:667` | 5 |
-| `loadAutoSave` | function | no | yes | `ICCPlus/src/lib/creator/AppSaveLoad.svelte:684` | 5 |
-| `saveToDisk` | function | no | no | `ICCPlus/src/lib/creator/AppSaveLoad.svelte:701` | 6 |
-| `saveApp` | function | no | no | `ICCPlus/src/lib/creator/AppSaveLoad.svelte:727` | 7 |
-| `removeSave` | function | no | no | `ICCPlus/src/lib/creator/AppSaveLoad.svelte:754` | 1 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:195` | 1 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:199` | 1 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:203` | 1 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:207` | 1 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:211` | 1 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:215` | 1 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:219` | 1 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:223` | 1 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:227` | 1 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:231` | 1 |
+| `removeInvalidStyles` | function | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:284` | 6 |
+| `checkPrivateDesign` | function | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:307` | 12 |
+| `exportDesign` | function | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:320` | 5 |
+| `sortObjects` | function | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:339` | 6 |
+| `mergeRow` | function | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:378` | 5 |
+| `copyObjects` | function | no | no | `ICCPlus/src/lib/creator/AppRowSettings.svelte:398` | 19 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/AppSaveLoad.svelte:145` | 0 |
+| `beforeClosed` | function | no | no | `ICCPlus/src/lib/creator/AppSaveLoad.svelte:166` | 1 |
+| `addImage` | function | no | no | `ICCPlus/src/lib/creator/AppSaveLoad.svelte:171` | 0 |
+| `viewerImgSeparation` | function | no | no | `ICCPlus/src/lib/creator/AppSaveLoad.svelte:183` | 3 |
+| `imageSeparation` | function | no | no | `ICCPlus/src/lib/creator/AppSaveLoad.svelte:201` | 20 |
+| `exportZip` | function | no | no | `ICCPlus/src/lib/creator/AppSaveLoad.svelte:498` | 10 |
+| `exportWithViewer` | function | no | yes | `ICCPlus/src/lib/creator/AppSaveLoad.svelte:530` | 26 |
+| `getMime` | function | no | no | `ICCPlus/src/lib/creator/AppSaveLoad.svelte:652` | 2 |
+| `getExt` | function | no | no | `ICCPlus/src/lib/creator/AppSaveLoad.svelte:658` | 0 |
+| `loadApp` | function | no | yes | `ICCPlus/src/lib/creator/AppSaveLoad.svelte:668` | 5 |
+| `loadAutoSave` | function | no | yes | `ICCPlus/src/lib/creator/AppSaveLoad.svelte:685` | 5 |
+| `saveToDisk` | function | no | no | `ICCPlus/src/lib/creator/AppSaveLoad.svelte:702` | 7 |
+| `saveApp` | function | no | no | `ICCPlus/src/lib/creator/AppSaveLoad.svelte:728` | 7 |
+| `removeSave` | function | no | no | `ICCPlus/src/lib/creator/AppSaveLoad.svelte:755` | 1 |
 | `getChoiceLabel` | function | no | no | `ICCPlus/src/lib/creator/AppSearchForm.svelte:111` | 2 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:290` | 0 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:296` | 1 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:302` | 1 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:308` | 1 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:314` | 1 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:321` | 1 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:327` | 0 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:333` | 1 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:339` | 0 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:345` | 1 |
-| `rowContext` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:495` | 10 |
-| `calTime` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:515` | 0 |
-| `cloneRow` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:525` | 29 |
-| `createNewRow` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:640` | 38 |
-| `copyRow` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:706` | 5 |
-| `pasteAction` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:714` | 1 |
-| `pasteRow` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:720` | 32 |
-| `deleteRow` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:857` | 22 |
-| `deleteProc` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:858` | 17 |
-| `moveRowUp` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:933` | 3 |
-| `moveRowDown` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:941` | 3 |
-| `rowWidthClass` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:949` | 4 |
-| `handlePlayButton` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:955` | 5 |
-| `handleStopButton` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:1000` | 3 |
-| `handleMuteButton` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:1015` | 2 |
-| `handlePlaybarDown` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:1028` | 2 |
-| `handlePlaybarUp` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:1036` | 4 |
-| `handleVolumebarDown` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:1048` | 0 |
-| `handleVolumebarUp` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:1052` | 3 |
-| `beforeClose` | function | no | no | `ICCPlus/src/lib/creator/DlgCommon.svelte:59` | 1 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:291` | 0 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:297` | 1 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:303` | 1 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:309` | 1 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:315` | 1 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:322` | 1 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:328` | 0 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:334` | 1 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:340` | 0 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:346` | 1 |
+| `rowContext` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:496` | 10 |
+| `calTime` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:516` | 0 |
+| `cloneRow` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:526` | 29 |
+| `createNewRow` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:641` | 38 |
+| `copyRow` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:707` | 5 |
+| `pasteAction` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:715` | 1 |
+| `pasteRow` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:721` | 32 |
+| `deleteRow` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:858` | 22 |
+| `deleteProc` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:859` | 17 |
+| `moveRowUp` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:934` | 3 |
+| `moveRowDown` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:942` | 3 |
+| `rowWidthClass` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:950` | 4 |
+| `handlePlayButton` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:956` | 5 |
+| `handleStopButton` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:1001` | 3 |
+| `handleMuteButton` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:1016` | 2 |
+| `handlePlaybarDown` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:1029` | 2 |
+| `handlePlaybarUp` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:1037` | 4 |
+| `handleVolumebarDown` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:1049` | 0 |
+| `handleVolumebarUp` | function | no | no | `ICCPlus/src/lib/creator/CreatorMain.svelte:1053` | 3 |
+| `beforeClose` | function | no | no | `ICCPlus/src/lib/creator/DlgCommon.svelte:61` | 1 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/EditObject.svelte:1728` | 0 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/EditObject.svelte:1732` | 0 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/EditObject.svelte:1736` | 3 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/EditObject.svelte:1740` | 0 |
+| `contextAction` | property-arrow | no | no | `ICCPlus/src/lib/creator/EditObject.svelte:1741` | 2 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/EditObject.svelte:1745` | 0 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/EditObject.svelte:1750` | 0 |
+| `contextAction` | property-arrow | no | no | `ICCPlus/src/lib/creator/EditObject.svelte:1751` | 1 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/EditObject.svelte:1755` | 0 |
+| `contextAction` | property-arrow | no | no | `ICCPlus/src/lib/creator/EditObject.svelte:1756` | 2 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/EditObject.svelte:1760` | 4 |
+| `contextAction` | property-arrow | no | no | `ICCPlus/src/lib/creator/EditObject.svelte:1761` | 1 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/EditObject.svelte:1765` | 2 |
+| `contextAction` | property-arrow | no | no | `ICCPlus/src/lib/creator/EditObject.svelte:1766` | 1 |
+| `changeObjectId` | function | no | no | `ICCPlus/src/lib/creator/EditObject.svelte:1857` | 9 |
+| `createNewAddon` | function | no | no | `ICCPlus/src/lib/creator/EditObject.svelte:1894` | 23 |
+| `createNewScore` | function | no | no | `ICCPlus/src/lib/creator/EditObject.svelte:1912` | 14 |
+| `cloneObject` | function | no | no | `ICCPlus/src/lib/creator/EditObject.svelte:1926` | 25 |
+| `deleteGroup` | function | no | no | `ICCPlus/src/lib/creator/EditObject.svelte:2017` | 7 |
+| `deleteDesignGroup` | function | no | no | `ICCPlus/src/lib/creator/EditObject.svelte:2028` | 5 |
+| `deleteObject` | function | no | no | `ICCPlus/src/lib/creator/EditObject.svelte:2039` | 24 |
+| `deleteProc` | function | no | no | `ICCPlus/src/lib/creator/EditObject.svelte:2040` | 19 |
+| `deleteAddon` | function | no | no | `ICCPlus/src/lib/creator/EditObject.svelte:2113` | 6 |
+| `moveChoiceLeft` | function | no | no | `ICCPlus/src/lib/creator/EditObject.svelte:2131` | 3 |
+| `moveChoiceRight` | function | no | no | `ICCPlus/src/lib/creator/EditObject.svelte:2139` | 3 |
+| `objectWidthClass` | function | no | no | `ICCPlus/src/lib/creator/EditObject.svelte:2147` | 8 |
+| `toggleAutoActive` | function | no | no | `ICCPlus/src/lib/creator/EditObject.svelte:2170` | 16 |
+| `toggleActive` | function | no | yes | `ICCPlus/src/lib/creator/EditObject.svelte:2196` | 9 |
+| `copyTooltip` | function | no | no | `ICCPlus/src/lib/creator/EditObject.svelte:2221` | 5 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/EditRow.svelte:327` | 0 |
+| `contextAction` | property-arrow | no | no | `ICCPlus/src/lib/creator/EditRow.svelte:328` | 2 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/EditRow.svelte:332` | 2 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/EditRow.svelte:336` | 2 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/EditRow.svelte:340` | 4 |
+| `contextAction` | property-arrow | no | no | `ICCPlus/src/lib/creator/EditRow.svelte:341` | 0 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/EditRow.svelte:345` | 2 |
+| `changeRowId` | function | no | no | `ICCPlus/src/lib/creator/EditRow.svelte:398` | 7 |
+| `createNewObject` | function | no | no | `ICCPlus/src/lib/creator/EditRow.svelte:429` | 29 |
+| `createNewObjects` | function | no | no | `ICCPlus/src/lib/creator/EditRow.svelte:464` | 0 |
+| `reqContext` | function | no | no | `ICCPlus/src/lib/creator/EditRow.svelte:470` | 11 |
+| `copyRequireds` | function | no | no | `ICCPlus/src/lib/creator/EditRow.svelte:490` | 8 |
+| `pasteRequired` | function | no | no | `ICCPlus/src/lib/creator/EditRow.svelte:506` | 6 |
 | `cloneRow` | function | no | no | `ICCPlus/src/lib/creator/Features/AppBackpack.svelte:94` | 29 |
 | `createNewRow` | function | no | no | `ICCPlus/src/lib/creator/Features/AppBackpack.svelte:209` | 34 |
 | `deleteRow` | function | no | no | `ICCPlus/src/lib/creator/Features/AppBackpack.svelte:280` | 23 |
 | `deleteProc` | function | no | no | `ICCPlus/src/lib/creator/Features/AppBackpack.svelte:281` | 18 |
 | `moveRowUp` | function | no | no | `ICCPlus/src/lib/creator/Features/AppBackpack.svelte:357` | 3 |
 | `moveRowDown` | function | no | no | `ICCPlus/src/lib/creator/Features/AppBackpack.svelte:365` | 3 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:112` | 1 |
-| `beforeClosed` | function | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:177` | 2 |
-| `switchDesign` | function | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:183` | 2 |
-| `createNewCategory` | function | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:194` | 10 |
-| `clearCategory` | function | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:212` | 2 |
-| `deleteCategory` | function | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:220` | 24 |
-| `point` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:233` | 3 |
-| `variable` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:234` | 3 |
-| `group` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:235` | 3 |
-| `word` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:236` | 3 |
-| `rDesign` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:237` | 3 |
-| `cDesign` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:241` | 3 |
-| `globalReq` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:245` | 3 |
-| `editName` | function | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:260` | 6 |
-| `enterCategory` | function | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:280` | 2 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:113` | 1 |
+| `beforeClosed` | function | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:178` | 2 |
+| `switchDesign` | function | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:184` | 2 |
+| `createNewCategory` | function | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:195` | 10 |
+| `clearCategory` | function | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:213` | 2 |
+| `deleteCategory` | function | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:221` | 24 |
+| `point` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:234` | 3 |
+| `variable` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:235` | 3 |
+| `group` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:236` | 3 |
+| `word` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:237` | 3 |
+| `rDesign` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:238` | 3 |
+| `cDesign` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:242` | 3 |
+| `globalReq` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:246` | 3 |
+| `editName` | function | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:261` | 6 |
+| `enterCategory` | function | no | no | `ICCPlus/src/lib/creator/Features/AppCategories.svelte:281` | 2 |
 | `getTextContent` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDefaults.svelte:348` | 0 |
 | `idToTitle` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDefaults.svelte:355` | 10 |
-| `rowCount` | arrow | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:152` | 0 |
-| `getScrollElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:156` | 0 |
-| `estimateSize` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:157` | 0 |
-| `measureElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:159` | 0 |
-| `getScrollElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:167` | 0 |
-| `estimateSize` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:168` | 0 |
-| `measureElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:169` | 0 |
-| `observeResize` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:173` | 1 |
-| `destroy` | method | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:181` | 0 |
-| `changeDesignId` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:187` | 7 |
-| `cloneDesign` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:221` | 8 |
-| `createNewDesignGroup` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:257` | 10 |
-| `deleteDesign` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:280` | 8 |
-| `moveDesignUp` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:321` | 0 |
-| `moveDesignDown` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:329` | 1 |
-| `releaseGroupElement` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:337` | 3 |
-| `setGroupElement` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:347` | 3 |
-| `releaseRowElement` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:355` | 3 |
-| `setRowElement` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:365` | 3 |
-| `releaseChoiceElement` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:373` | 3 |
-| `setChoiceElement` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:384` | 3 |
-| `getCategoryLabel` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:393` | 5 |
-| `swapCategory` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:401` | 6 |
-| `rowCount` | arrow | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:164` | 0 |
-| `getScrollElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:168` | 0 |
-| `estimateSize` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:169` | 0 |
-| `measureElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:171` | 0 |
-| `getScrollElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:179` | 0 |
-| `estimateSize` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:180` | 0 |
-| `measureElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:181` | 0 |
-| `observeResize` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:185` | 1 |
-| `destroy` | method | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:193` | 0 |
-| `changeReqId` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:199` | 2 |
-| `cloneReq` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:212` | 4 |
-| `createNewGlobalReq` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:231` | 8 |
-| `deleteReq` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:252` | 4 |
-| `moveReqUp` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:263` | 2 |
-| `moveReqDown` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:271` | 2 |
-| `getCategoryLabel` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:279` | 2 |
-| `swapCategory` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:287` | 8 |
-| `rowCount` | arrow | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:134` | 0 |
-| `getScrollElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:138` | 0 |
-| `estimateSize` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:139` | 0 |
-| `measureElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:141` | 0 |
-| `getScrollElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:149` | 0 |
-| `estimateSize` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:150` | 0 |
-| `measureElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:151` | 0 |
-| `observeResize` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:155` | 1 |
-| `destroy` | method | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:163` | 0 |
-| `changeGroupId` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:169` | 10 |
-| `createNewGroup` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:210` | 10 |
-| `cloneGroup` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:229` | 9 |
-| `deleteGroup` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:262` | 9 |
-| `moveGroupUp` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:289` | 3 |
-| `moveGroupDown` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:297` | 3 |
-| `releaseChoiceElement` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:305` | 6 |
-| `releaseRowElement` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:322` | 7 |
-| `setChoiceElement` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:338` | 4 |
-| `setRowElement` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:347` | 9 |
-| `getCategoryLabel` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:375` | 2 |
-| `swapCategory` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:383` | 8 |
+| `rowCount` | arrow | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:155` | 0 |
+| `getScrollElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:159` | 0 |
+| `estimateSize` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:160` | 0 |
+| `measureElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:162` | 0 |
+| `getScrollElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:172` | 0 |
+| `estimateSize` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:173` | 0 |
+| `measureElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:174` | 0 |
+| `observeResize` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:178` | 1 |
+| `destroy` | method | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:186` | 0 |
+| `changeDesignId` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:192` | 7 |
+| `cloneDesign` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:226` | 8 |
+| `createNewDesignGroup` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:262` | 10 |
+| `deleteDesign` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:285` | 8 |
+| `moveDesignUp` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:326` | 0 |
+| `moveDesignDown` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:334` | 1 |
+| `releaseGroupElement` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:342` | 3 |
+| `setGroupElement` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:352` | 3 |
+| `releaseRowElement` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:360` | 3 |
+| `setRowElement` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:370` | 3 |
+| `releaseChoiceElement` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:378` | 3 |
+| `setChoiceElement` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:389` | 3 |
+| `getCategoryLabel` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:398` | 5 |
+| `swapCategory` | function | no | no | `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte:406` | 6 |
+| `rowCount` | arrow | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:165` | 0 |
+| `getScrollElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:169` | 0 |
+| `estimateSize` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:170` | 0 |
+| `measureElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:172` | 0 |
+| `getScrollElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:182` | 0 |
+| `estimateSize` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:183` | 0 |
+| `measureElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:184` | 0 |
+| `observeResize` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:188` | 1 |
+| `destroy` | method | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:196` | 0 |
+| `changeReqId` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:202` | 2 |
+| `cloneReq` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:215` | 4 |
+| `createNewGlobalReq` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:234` | 8 |
+| `deleteReq` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:255` | 4 |
+| `moveReqUp` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:266` | 2 |
+| `moveReqDown` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:274` | 2 |
+| `getCategoryLabel` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:282` | 2 |
+| `swapCategory` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte:290` | 8 |
+| `rowCount` | arrow | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:135` | 0 |
+| `getScrollElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:139` | 0 |
+| `estimateSize` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:140` | 0 |
+| `measureElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:142` | 0 |
+| `getScrollElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:152` | 0 |
+| `estimateSize` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:153` | 0 |
+| `measureElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:154` | 0 |
+| `observeResize` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:158` | 1 |
+| `destroy` | method | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:166` | 0 |
+| `changeGroupId` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:172` | 10 |
+| `createNewGroup` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:213` | 10 |
+| `cloneGroup` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:232` | 9 |
+| `deleteGroup` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:265` | 9 |
+| `moveGroupUp` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:292` | 3 |
+| `moveGroupDown` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:300` | 3 |
+| `releaseChoiceElement` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:308` | 6 |
+| `releaseRowElement` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:325` | 7 |
+| `setChoiceElement` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:341` | 4 |
+| `setRowElement` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:350` | 9 |
+| `getCategoryLabel` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:378` | 2 |
+| `swapCategory` | function | no | no | `ICCPlus/src/lib/creator/Features/AppGroups.svelte:386` | 8 |
 | `escapeCsv` | function | no | no | `ICCPlus/src/lib/creator/Features/AppIdSearch.svelte:71` | 0 |
-| `exportAsCsv` | function | no | no | `ICCPlus/src/lib/creator/Features/AppIdSearch.svelte:85` | 13 |
+| `exportAsCsv` | function | no | no | `ICCPlus/src/lib/creator/Features/AppIdSearch.svelte:85` | 14 |
 | `removeParagraph` | function | no | no | `ICCPlus/src/lib/creator/Features/AppIdSearch.svelte:124` | 0 |
-| `pointCount` | arrow | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:235` | 0 |
-| `getScrollElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:239` | 0 |
-| `estimateSize` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:240` | 0 |
-| `measureElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:242` | 0 |
-| `getScrollElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:249` | 0 |
-| `estimateSize` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:250` | 0 |
-| `measureElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:251` | 0 |
-| `observeResize` | function | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:255` | 1 |
-| `destroy` | method | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:263` | 0 |
-| `changePointId` | function | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:269` | 9 |
-| `clonePointType` | function | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:312` | 5 |
-| `createNewPointType` | function | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:327` | 12 |
-| `deletePointType` | function | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:349` | 5 |
-| `movePointTypeUp` | function | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:357` | 3 |
-| `movePointTypeDown` | function | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:365` | 3 |
-| `getCategoryLabel` | function | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:373` | 2 |
-| `swapCategory` | function | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:381` | 8 |
+| `pointCount` | arrow | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:236` | 0 |
+| `getScrollElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:240` | 0 |
+| `estimateSize` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:241` | 0 |
+| `measureElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:243` | 0 |
+| `getScrollElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:252` | 0 |
+| `estimateSize` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:253` | 0 |
+| `measureElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:254` | 0 |
+| `observeResize` | function | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:258` | 1 |
+| `destroy` | method | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:266` | 0 |
+| `changePointId` | function | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:272` | 9 |
+| `clonePointType` | function | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:315` | 5 |
+| `createNewPointType` | function | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:330` | 12 |
+| `deletePointType` | function | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:352` | 5 |
+| `movePointTypeUp` | function | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:360` | 3 |
+| `movePointTypeDown` | function | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:368` | 3 |
+| `getCategoryLabel` | function | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:376` | 2 |
+| `swapCategory` | function | no | no | `ICCPlus/src/lib/creator/Features/AppPoints.svelte:384` | 8 |
 | `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppPrivateDesign.svelte:91` | 1 |
 | `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppPrivateDesign.svelte:95` | 1 |
 | `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppPrivateDesign.svelte:99` | 1 |
@@ -502,97 +517,87 @@ the field-level occurrence map and UI strings.
 | `action` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppPrivateDesign.svelte:127` | 1 |
 | `removeInvalidStyles` | function | no | no | `ICCPlus/src/lib/creator/Features/AppPrivateDesign.svelte:168` | 11 |
 | `checkPrivateDesign` | function | no | no | `ICCPlus/src/lib/creator/Features/AppPrivateDesign.svelte:204` | 13 |
-| `exportDesign` | function | no | no | `ICCPlus/src/lib/creator/Features/AppPrivateDesign.svelte:219` | 4 |
-| `rowCount` | arrow | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:178` | 0 |
-| `getScrollElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:183` | 0 |
-| `estimateSize` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:184` | 0 |
-| `measureElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:186` | 0 |
-| `getScrollElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:193` | 0 |
-| `estimateSize` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:194` | 0 |
-| `measureElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:195` | 0 |
-| `observeResize` | function | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:199` | 1 |
-| `destroy` | method | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:207` | 0 |
-| `changeSfxId` | function | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:213` | 1 |
-| `uploadNewSfx` | function | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:232` | 16 |
-| `deleteSfx` | function | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:273` | 4 |
-| `moveSfxUp` | function | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:283` | 2 |
-| `moveSfxDown` | function | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:291` | 2 |
-| `onSliderUp` | function | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:299` | 1 |
-| `getFileSize` | function | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:303` | 0 |
+| `exportDesign` | function | no | no | `ICCPlus/src/lib/creator/Features/AppPrivateDesign.svelte:219` | 5 |
+| `rowCount` | arrow | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:179` | 0 |
+| `getScrollElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:184` | 0 |
+| `estimateSize` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:185` | 0 |
+| `measureElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:187` | 0 |
+| `getScrollElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:194` | 0 |
+| `estimateSize` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:195` | 0 |
+| `measureElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:196` | 0 |
+| `observeResize` | function | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:200` | 1 |
+| `destroy` | method | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:208` | 0 |
+| `changeSfxId` | function | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:214` | 1 |
+| `uploadNewSfx` | function | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:233` | 16 |
+| `deleteSfx` | function | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:274` | 4 |
+| `moveSfxUp` | function | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:284` | 2 |
+| `moveSfxDown` | function | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:292` | 2 |
+| `onSliderUp` | function | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:300` | 1 |
+| `getFileSize` | function | no | no | `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte:304` | 0 |
 | `cleanAllStyle` | function | no | no | `ICCPlus/src/lib/creator/Features/AppSymbols.svelte:62` | 18 |
 | `compressAllImages` | function | no | yes | `ICCPlus/src/lib/creator/Features/AppSymbols.svelte:128` | 7 |
 | `compressImage` | function | no | no | `ICCPlus/src/lib/creator/Features/AppSymbols.svelte:192` | 2 |
 | `compress` | arrow | no | no | `ICCPlus/src/lib/creator/Features/AppSymbols.svelte:214` | 1 |
 | `changeStyling` | function | no | no | `ICCPlus/src/lib/creator/Features/AppTemplates.svelte:1648` | 2 |
-| `rowCount` | arrow | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:123` | 0 |
-| `getScrollElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:127` | 0 |
-| `estimateSize` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:128` | 0 |
-| `measureElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:130` | 0 |
-| `getScrollElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:138` | 0 |
-| `estimateSize` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:139` | 0 |
-| `measureElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:140` | 0 |
-| `observeResize` | function | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:144` | 1 |
-| `destroy` | method | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:152` | 0 |
-| `changeVariableId` | function | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:158` | 2 |
-| `createNewVariable` | function | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:171` | 7 |
-| `deleteVariable` | function | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:182` | 5 |
-| `moveVariableUp` | function | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:191` | 3 |
-| `moveVariableDown` | function | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:199` | 3 |
-| `getCategoryLabel` | function | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:207` | 2 |
-| `swapCategory` | function | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:215` | 8 |
-| `rowCount` | arrow | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:123` | 0 |
-| `getScrollElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:127` | 0 |
-| `estimateSize` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:128` | 0 |
-| `measureElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:130` | 0 |
-| `getScrollElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:138` | 0 |
-| `estimateSize` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:139` | 0 |
-| `measureElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:140` | 0 |
-| `observeResize` | function | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:144` | 1 |
-| `destroy` | method | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:152` | 0 |
-| `changeWordId` | function | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:158` | 2 |
-| `createNewWord` | function | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:171` | 7 |
-| `deleteWord` | function | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:182` | 5 |
-| `moveWordUp` | function | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:191` | 3 |
-| `moveWordDown` | function | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:199` | 3 |
-| `getCategoryLabel` | function | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:207` | 2 |
-| `swapCategory` | function | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:215` | 8 |
-| `addonWidthClass` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectAddon.svelte:2188` | 4 |
-| `copyAddon` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectAddon.svelte:2209` | 4 |
-| `moveAddonUp` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectAddon.svelte:2217` | 3 |
-| `moveAddonDown` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectAddon.svelte:2223` | 3 |
-| `copyTooltip` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectAddon.svelte:2229` | 4 |
-| `toggleSelectable` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectAddon.svelte:2241` | 11 |
-| `createNewScore` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectAddon.svelte:2268` | 13 |
-| `changeAddonId` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectAddon.svelte:2282` | 3 |
-| `deleteGroup` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectAddon.svelte:2295` | 6 |
-| `getRadius` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectAddon.svelte:2306` | 5 |
-| `handleCounter` | function | no | yes | `ICCPlus/src/lib/creator/Object/ObjectAddon.svelte:2346` | 12 |
-| `activateObject` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectAddon.svelte:2369` | 17 |
-| `getGroupLabel` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectDesignGroup.svelte:21` | 3 |
-| `setGroupElement` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectDesignGroup.svelte:29` | 4 |
-| `releaseGroupElement` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectDesignGroup.svelte:38` | 4 |
-| `getGroupLabel` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectGroup.svelte:21` | 3 |
-| `setGroupElement` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectGroup.svelte:29` | 4 |
-| `releaseGroupElement` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectGroup.svelte:38` | 4 |
-| `setGroupElement` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectInnerReq.svelte:242` | 3 |
-| `setRowElement` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectInnerReq.svelte:252` | 3 |
-| `deleteInnerReq` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectInnerReq.svelte:262` | 3 |
-| `clickCounterPlus` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectMultiChoice.svelte:95` | 0 |
-| `clickCounterMinus` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectMultiChoice.svelte:99` | 0 |
-| `handleSliderUp` | function | no | yes | `ICCPlus/src/lib/creator/Object/ObjectMultiChoice.svelte:103` | 1 |
-| `blur` | arrow | no | no | `ICCPlus/src/lib/creator/Object/ObjectMultiChoice.svelte:104` | 1 |
-| `clickNumber` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectMultiChoice.svelte:130` | 4 |
-| `handleManually` | function | no | yes | `ICCPlus/src/lib/creator/Object/ObjectMultiChoice.svelte:138` | 2 |
-| `copyRequirement` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectRequired.svelte:148` | 5 |
-| `deleteInnerReq` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectRequired.svelte:156` | 4 |
-| `moveReqLeft` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectRequired.svelte:163` | 3 |
-| `moveReqRight` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectRequired.svelte:169` | 3 |
-| `moveScoreDown` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectScore.svelte:514` | 2 |
-| `moveScoreUp` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectScore.svelte:520` | 2 |
-| `copyScore` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectScore.svelte:526` | 4 |
-| `getPointTypeLabel` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectScore.svelte:537` | 3 |
-| `isPointtypeActivated` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectScore.svelte:545` | 7 |
-| `changePointType` | function | no | no | `ICCPlus/src/lib/creator/Object/ObjectScore.svelte:568` | 6 |
+| `rowCount` | arrow | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:125` | 0 |
+| `getScrollElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:129` | 0 |
+| `estimateSize` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:130` | 0 |
+| `measureElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:132` | 0 |
+| `getScrollElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:142` | 0 |
+| `estimateSize` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:143` | 0 |
+| `measureElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:144` | 0 |
+| `observeResize` | function | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:148` | 1 |
+| `destroy` | method | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:156` | 0 |
+| `changeVariableId` | function | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:162` | 2 |
+| `createNewVariable` | function | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:175` | 7 |
+| `deleteVariable` | function | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:186` | 5 |
+| `moveVariableUp` | function | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:195` | 3 |
+| `moveVariableDown` | function | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:203` | 3 |
+| `getCategoryLabel` | function | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:211` | 2 |
+| `swapCategory` | function | no | no | `ICCPlus/src/lib/creator/Features/AppVariables.svelte:219` | 8 |
+| `rowCount` | arrow | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:125` | 0 |
+| `getScrollElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:129` | 0 |
+| `estimateSize` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:130` | 0 |
+| `measureElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:132` | 0 |
+| `getScrollElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:142` | 0 |
+| `estimateSize` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:143` | 0 |
+| `measureElement` | property-arrow | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:144` | 0 |
+| `observeResize` | function | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:148` | 1 |
+| `destroy` | method | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:156` | 0 |
+| `changeWordId` | function | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:162` | 2 |
+| `createNewWord` | function | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:175` | 7 |
+| `deleteWord` | function | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:186` | 5 |
+| `moveWordUp` | function | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:195` | 3 |
+| `moveWordDown` | function | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:203` | 3 |
+| `getCategoryLabel` | function | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:211` | 2 |
+| `swapCategory` | function | no | no | `ICCPlus/src/lib/creator/Features/AppWords.svelte:219` | 8 |
+| `copyAddon` | function | no | no | `ICCPlus/src/lib/creator/Object/EditAddon.svelte:1611` | 4 |
+| `moveAddonUp` | function | no | no | `ICCPlus/src/lib/creator/Object/EditAddon.svelte:1619` | 3 |
+| `moveAddonDown` | function | no | no | `ICCPlus/src/lib/creator/Object/EditAddon.svelte:1625` | 3 |
+| `toggleSelectable` | function | no | no | `ICCPlus/src/lib/creator/Object/EditAddon.svelte:1631` | 11 |
+| `createNewScore` | function | no | no | `ICCPlus/src/lib/creator/Object/EditAddon.svelte:1658` | 13 |
+| `changeAddonId` | function | no | no | `ICCPlus/src/lib/creator/Object/EditAddon.svelte:1672` | 3 |
+| `deleteGroup` | function | no | no | `ICCPlus/src/lib/creator/Object/EditAddon.svelte:1685` | 6 |
+| `getGroupLabel` | function | no | no | `ICCPlus/src/lib/creator/Object/EditDesignGroup.svelte:22` | 3 |
+| `setGroupElement` | function | no | no | `ICCPlus/src/lib/creator/Object/EditDesignGroup.svelte:30` | 4 |
+| `releaseGroupElement` | function | no | no | `ICCPlus/src/lib/creator/Object/EditDesignGroup.svelte:39` | 4 |
+| `getGroupLabel` | function | no | no | `ICCPlus/src/lib/creator/Object/EditGroup.svelte:22` | 3 |
+| `setGroupElement` | function | no | no | `ICCPlus/src/lib/creator/Object/EditGroup.svelte:30` | 4 |
+| `releaseGroupElement` | function | no | no | `ICCPlus/src/lib/creator/Object/EditGroup.svelte:39` | 4 |
+| `setGroupElement` | function | no | no | `ICCPlus/src/lib/creator/Object/EditInnerReq.svelte:289` | 3 |
+| `setRowElement` | function | no | no | `ICCPlus/src/lib/creator/Object/EditInnerReq.svelte:299` | 3 |
+| `deleteInnerReq` | function | no | no | `ICCPlus/src/lib/creator/Object/EditInnerReq.svelte:309` | 3 |
+| `getOptions` | function | no | no | `ICCPlus/src/lib/creator/Object/EditInnerReq.svelte:315` | 1 |
+| `getLabel` | function | no | no | `ICCPlus/src/lib/creator/Object/EditInnerReq.svelte:333` | 1 |
+| `copyRequirement` | function | no | no | `ICCPlus/src/lib/creator/Object/EditRequired.svelte:100` | 5 |
+| `deleteInnerReq` | function | no | no | `ICCPlus/src/lib/creator/Object/EditRequired.svelte:108` | 4 |
+| `moveReqLeft` | function | no | no | `ICCPlus/src/lib/creator/Object/EditRequired.svelte:115` | 3 |
+| `moveReqRight` | function | no | no | `ICCPlus/src/lib/creator/Object/EditRequired.svelte:121` | 3 |
+| `moveScoreDown` | function | no | no | `ICCPlus/src/lib/creator/Object/EditScore.svelte:262` | 2 |
+| `moveScoreUp` | function | no | no | `ICCPlus/src/lib/creator/Object/EditScore.svelte:268` | 2 |
+| `copyScore` | function | no | no | `ICCPlus/src/lib/creator/Object/EditScore.svelte:274` | 4 |
+| `getPointTypeLabel` | function | no | no | `ICCPlus/src/lib/creator/Object/EditScore.svelte:285` | 3 |
+| `changePointType` | function | no | no | `ICCPlus/src/lib/creator/Object/EditScore.svelte:293` | 6 |
 | `handlePanelActivate` | function | no | no | `ICCPlus/src/lib/custom/accordion/Accordion.svelte:99` | 1 |
 | `handlePanelOpening` | function | no | no | `ICCPlus/src/lib/custom/accordion/Accordion.svelte:122` | 2 |
 | `getElement` | function | yes | no | `ICCPlus/src/lib/custom/accordion/Accordion.svelte:141` | 1 |
@@ -606,23 +611,23 @@ the field-level occurrence map and UI strings.
 | `isOpen` | function | yes | no | `ICCPlus/src/lib/custom/accordion/Panel.svelte:237` | 2 |
 | `setOpen` | function | yes | no | `ICCPlus/src/lib/custom/accordion/Panel.svelte:241` | 2 |
 | `getElement` | function | yes | no | `ICCPlus/src/lib/custom/accordion/Panel.svelte:245` | 1 |
-| `performSearch` | function | no | yes | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:482` | 2 |
-| `selectOption` | function | no | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:511` | 4 |
-| `deselectOption` | function | no | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:551` | 4 |
-| `toggleOption` | function | no | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:576` | 2 |
-| `isInViewport` | function | no | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:592` | 2 |
-| `getActiveMenuItems` | function | no | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:604` | 1 |
-| `handleTextfieldKeydown` | function | no | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:613` | 2 |
-| `handleElementBlur` | function | no | yes | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:662` | 2 |
-| `isInputFocused` | function | no | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:699` | 1 |
-| `focus` | function | yes | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:710` | 2 |
-| `blur` | function | yes | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:722` | 4 |
-| `getElement` | function | yes | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:738` | 1 |
-| `isExpanded` | function | yes | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:742` | 1 |
-| `selectAll` | function | no | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:746` | 6 |
-| `selectProc` | function | no | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:747` | 0 |
-| `handleScroll` | function | no | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:777` | 0 |
-| `getLabel` | function | no | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:784` | 0 |
+| `performSearch` | function | no | yes | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:484` | 2 |
+| `selectOption` | function | no | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:513` | 4 |
+| `deselectOption` | function | no | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:553` | 4 |
+| `toggleOption` | function | no | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:578` | 2 |
+| `isInViewport` | function | no | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:594` | 2 |
+| `getActiveMenuItems` | function | no | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:606` | 1 |
+| `handleTextfieldKeydown` | function | no | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:615` | 2 |
+| `handleElementBlur` | function | no | yes | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:664` | 2 |
+| `isInputFocused` | function | no | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:701` | 1 |
+| `focus` | function | yes | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:712` | 2 |
+| `blur` | function | yes | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:724` | 4 |
+| `getElement` | function | yes | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:740` | 1 |
+| `isExpanded` | function | yes | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:744` | 1 |
+| `selectAll` | function | no | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:748` | 6 |
+| `selectProc` | function | no | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:749` | 0 |
+| `handleScroll` | function | no | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:779` | 0 |
+| `getLabel` | function | no | no | `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte:786` | 0 |
 | `handleAutocompleteSelected` | function | no | no | `ICCPlus/src/lib/custom/chip-input/ChipInput.svelte:350` | 2 |
 | `handleInputKeydown` | function | no | no | `ICCPlus/src/lib/custom/chip-input/ChipInput.svelte:372` | 1 |
 | `handleAutocompleteFocusout` | function | no | no | `ICCPlus/src/lib/custom/chip-input/ChipInput.svelte:397` | 1 |
@@ -1127,6 +1132,31 @@ the field-level occurrence map and UI strings.
 | `show` | function | no | no | `ICCPlus/src/lib/custom/tooltip/store.svelte.ts:21` | 5 |
 | `hide` | function | no | no | `ICCPlus/src/lib/custom/tooltip/store.svelte.ts:41` | 0 |
 | `destroy` | method | no | no | `ICCPlus/src/lib/custom/tooltip/store.svelte.ts:55` | 1 |
+| `getSelectedObjectName` | function | no | no | `ICCPlus/src/lib/shared/AppBuildForm.svelte:69` | 13 |
+| `compressString` | function | no | yes | `ICCPlus/src/lib/shared/AppBuildForm.svelte:145` | 0 |
+| `decompressString` | function | no | yes | `ICCPlus/src/lib/shared/AppBuildForm.svelte:158` | 0 |
+| `loadBuild` | function | no | yes | `ICCPlus/src/lib/shared/AppBuildForm.svelte:167` | 0 |
+| `renderIcon` | function | no | no | `ICCPlus/src/lib/shared/AppPointBar.svelte:72` | 8 |
+| `addonWidthClass` | function | no | no | `ICCPlus/src/lib/shared/ViewAddon.svelte:621` | 4 |
+| `copyTooltip` | function | no | no | `ICCPlus/src/lib/shared/ViewAddon.svelte:642` | 4 |
+| `getRadius` | function | no | no | `ICCPlus/src/lib/shared/ViewAddon.svelte:654` | 5 |
+| `handleCounter` | function | no | yes | `ICCPlus/src/lib/shared/ViewAddon.svelte:694` | 12 |
+| `activateObject` | function | no | no | `ICCPlus/src/lib/shared/ViewAddon.svelte:717` | 17 |
+| `clickCounterPlus` | function | no | no | `ICCPlus/src/lib/shared/ViewMultiChoice.svelte:95` | 0 |
+| `clickCounterMinus` | function | no | no | `ICCPlus/src/lib/shared/ViewMultiChoice.svelte:99` | 0 |
+| `handleSliderUp` | function | no | yes | `ICCPlus/src/lib/shared/ViewMultiChoice.svelte:103` | 1 |
+| `blur` | arrow | no | no | `ICCPlus/src/lib/shared/ViewMultiChoice.svelte:104` | 1 |
+| `clickNumber` | function | no | no | `ICCPlus/src/lib/shared/ViewMultiChoice.svelte:130` | 4 |
+| `handleManually` | function | no | yes | `ICCPlus/src/lib/shared/ViewMultiChoice.svelte:138` | 2 |
+| `setFilters` | function | no | no | `ICCPlus/src/lib/shared/ViewObject.svelte:538` | 82 |
+| `objectWidthClass` | function | no | no | `ICCPlus/src/lib/shared/ViewObject.svelte:651` | 8 |
+| `handleCounter` | function | no | yes | `ICCPlus/src/lib/shared/ViewObject.svelte:674` | 11 |
+| `activateObject` | function | no | no | `ICCPlus/src/lib/shared/ViewObject.svelte:698` | 17 |
+| `copyTooltip` | function | no | no | `ICCPlus/src/lib/shared/ViewObject.svelte:735` | 5 |
+| `deselectAll` | function | no | yes | `ICCPlus/src/lib/shared/ViewRow.svelte:207` | 7 |
+| `buttonActivate` | function | no | no | `ICCPlus/src/lib/shared/ViewRow.svelte:236` | 38 |
+| `copyTooltip` | function | no | no | `ICCPlus/src/lib/shared/ViewRow.svelte:383` | 5 |
+| `isPointtypeActivated` | function | no | no | `ICCPlus/src/lib/shared/ViewScore.svelte:274` | 7 |
 | `setValue` | function | no | no | `ICCPlus/src/lib/store/CustomAutocomplete.svelte:51` | 2 |
 | `ready` | method | no | no | `ICCPlus/src/lib/store/ImageUpload.svelte:196` | 2 |
 | `setCropPosition` | function | no | no | `ICCPlus/src/lib/store/ImageUpload.svelte:232` | 1 |
@@ -1233,246 +1263,269 @@ the field-level occurrence map and UI strings.
 | `applyLink` | function | no | no | `ICCPlus/src/lib/store/Tiptap.svelte:680` | 0 |
 | `toggleAlignBox` | function | no | no | `ICCPlus/src/lib/store/Tiptap.svelte:692` | 0 |
 | `toggleAlign` | function | no | no | `ICCPlus/src/lib/store/Tiptap.svelte:696` | 0 |
-| `copy` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:786` | 1 |
-| `paste` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:787` | 1 |
-| `clear` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:788` | 1 |
-| `export` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:789` | 1 |
-| `update` | arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:827` | 0 |
-| `getRows` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:868` | 1 |
-| `getChoices` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:871` | 1 |
-| `getBackpackRows` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:874` | 1 |
-| `getBackpackChoices` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:877` | 1 |
-| `getGroups` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:880` | 1 |
-| `getPointTypes` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:883` | 1 |
-| `getVariables` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:886` | 1 |
-| `getWords` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:889` | 1 |
-| `getGlobalRequirement` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:892` | 1 |
-| `getDesignGroups` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:895` | 1 |
-| `getSelectables` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:898` | 1 |
-| `getBackpackSelectables` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:901` | 1 |
-| `getSearchables` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:904` | 1 |
-| `getSoundEffects` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:907` | 1 |
-| `createCyoaPlusDB` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:912` | 0 |
-| `getOldDB` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:936` | 0 |
-| `getDB` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:944` | 7 |
-| `delay` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:1190` | 0 |
-| `cleanup` | arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:1199` | 0 |
-| `onAbort` | arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:1204` | 0 |
-| `autoSave` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:1217` | 11 |
-| `buildAutoSave` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:1269` | 10 |
-| `saveToSlot` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:1317` | 5 |
-| `deleteSlot` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:1340` | 5 |
-| `loadFromSlot` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:1363` | 1 |
-| `getOldAutoSave` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:1373` | 0 |
-| `setOldSave` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:1422` | 2 |
-| `initStoreSaves` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:1440` | 8 |
-| `initBuildSaves` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:1492` | 7 |
-| `getSelectedObjectId` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1535` | 22 |
-| `getTimestamp` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1614` | 1 |
-| `getPointTypeLabel` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1625` | 3 |
-| `getChoiceLabel` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1632` | 5 |
-| `getGroupLabel` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1644` | 4 |
-| `getRowLabel` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1651` | 5 |
-| `getGlobalReqLabel` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1661` | 4 |
-| `getDesignLabel` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1668` | 4 |
-| `getSfxLabel` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1675` | 3 |
-| `getReqText` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:1682` | 17 |
-| `getChoiceTitle` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1758` | 5 |
-| `checkInitId` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:1765` | 1 |
-| `generateId` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1768` | 5 |
-| `objectWidthToNum` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1784` | 1 |
-| `widthToNum` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1801` | 1 |
-| `fixedWidth` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1824` | 1 |
-| `checkWordChange` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:1842` | 4 |
-| `getCombinedRegex` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:1850` | 3 |
-| `replaceText` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1857` | 14 |
-| `getStyling` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1884` | 16 |
-| `checkDupId` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1975` | 2 |
-| `checkPointEnable` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1982` | 8 |
-| `checkActivated` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1999` | 2 |
-| `getPriority` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2008` | 2 |
-| `evaluateNode` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2020` | 3 |
-| `checkReq` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:2036` | 33 |
-| `checkRequirements` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:2239` | 2 |
-| `wrapYoutubePlayer` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:2257` | 4 |
-| `load` | method | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2260` | 1 |
-| `play` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2269` | 0 |
-| `pause` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2270` | 0 |
-| `stop` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2271` | 0 |
-| `mute` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2272` | 0 |
-| `unMute` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2273` | 0 |
-| `setVolume` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2275` | 0 |
-| `isPlaying` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2277` | 0 |
-| `isStopped` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2278` | 0 |
-| `isMuted` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2279` | 0 |
-| `seekTo` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2281` | 0 |
-| `getCurrentTime` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2286` | 0 |
-| `getDuration` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2287` | 0 |
-| `getPlayerState` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2288` | 0 |
-| `getTitle` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2290` | 1 |
-| `getId` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2292` | 0 |
-| `wrapAudioPlayer` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:2295` | 5 |
-| `load` | method | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2316` | 1 |
-| `play` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2324` | 1 |
-| `pause` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2329` | 1 |
-| `stop` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2330` | 1 |
-| `mute` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2335` | 1 |
-| `unMute` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2339` | 1 |
-| `setVolume` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2344` | 2 |
-| `isPlaying` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2351` | 1 |
-| `isStopped` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2352` | 0 |
-| `isMuted` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2353` | 0 |
-| `seekTo` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2355` | 1 |
-| `getCurrentTime` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2366` | 1 |
-| `getDuration` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2367` | 1 |
-| `getPlayerState` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2368` | 1 |
-| `getTitle` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2370` | 1 |
-| `getId` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2371` | 1 |
-| `createAudioPlayer` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2374` | 1 |
-| `retryAudioPlayer` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2386` | 2 |
-| `bgmFadeIn` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2396` | 20 |
-| `bgmPlay` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2397` | 3 |
-| `playProc` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2405` | 19 |
-| `bgmFadeOut` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2516` | 12 |
-| `playBgm` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:2581` | 14 |
-| `loadYouTubeAPI` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:2658` | 1 |
-| `initYoutubePlayer` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:2670` | 8 |
-| `onReady` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2678` | 6 |
-| `base64ToArrayBuffer` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2699` | 0 |
-| `getCtx` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2709` | 0 |
-| `initSfx` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:2713` | 2 |
-| `loadSfx` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:2726` | 2 |
-| `playSfx` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:2733` | 5 |
-| `playSfxOnSelect` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:2752` | 11 |
-| `playSfxOnDeselect` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:2783` | 11 |
-| `initStyling` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:2814` | 71 |
-| `calcStackDiscount` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:2847` | 3 |
-| `deleteDiscount` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:2857` | 22 |
-| `emptyDiscount` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:2880` | 25 |
-| `fillDiscount` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:2998` | 17 |
-| `deselectDiscount` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:3112` | 26 |
-| `selectDiscount` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:3264` | 51 |
-| `expDiscount` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:3405` | 10 |
-| `checkPoints` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:3422` | 47 |
-| `checkAddons` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:3755` | 12 |
-| `setScoreValue` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:3786` | 15 |
-| `cleanActivated` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:3842` | 104 |
-| `deselectProc` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:3845` | 16 |
-| `clearProc` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:3870` | 31 |
-| `selectForceActivate` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:4215` | 16 |
-| `deselectTempActivate` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:4251` | 7 |
-| `deselectForceActivate` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:4278` | 17 |
-| `selectForceRandomActivate` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:4341` | 18 |
-| `removeCount` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:4419` | 12 |
-| `addCount` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:4476` | 16 |
-| `updateCount` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:4544` | 14 |
-| `deselectUpdateScore` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:4594` | 46 |
-| `selectUpdateScore` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:5016` | 50 |
-| `activateTempChoices` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:5472` | 12 |
-| `clearWordDialog` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:5513` | 8 |
-| `clearImgDialog` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:5524` | 5 |
-| `openWordDialog` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:5532` | 9 |
-| `openImgDialog` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:5556` | 7 |
-| `delayProc` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:5577` | 0 |
-| `cancelDelayProc` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:5581` | 0 |
-| `deselectDiscountOther` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:5586` | 11 |
-| `selectDiscountOther` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:5631` | 11 |
-| `deselectCalculateScore` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:5676` | 29 |
-| `selectCalculateScore` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:5766` | 23 |
-| `deselectActivateOther` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:5840` | 14 |
-| `selectActivateOther` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:5923` | 11 |
-| `selectDeactivateOther` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:5972` | 13 |
-| `deselectMissingReq` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:6031` | 14 |
-| `deselectModifyPoint` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:6078` | 16 |
-| `selectModifyPoint` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:6248` | 23 |
-| `setVariables` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:6336` | 8 |
-| `addAllowedChoice` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:6359` | 14 |
-| `deselectEffectProc` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:6394` | 47 |
-| `selectEffectProc` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:6621` | 48 |
-| `play` | arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:6623` | 4 |
-| `deselectHideContent` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:6807` | 13 |
-| `selectHideContent` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:6853` | 14 |
-| `selectScroll` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:6900` | 15 |
-| `checkAddonDeselectable` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:6945` | 10 |
-| `checkDeselectable` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:6975` | 1 |
-| `checkSelectable` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:6984` | 33 |
-| `deselectObject` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:7082` | 49 |
-| `deselectProcess` | arrow | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:7101` | 31 |
-| `selectObject` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:7286` | 66 |
-| `tmpAdd` | arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:7289` | 6 |
-| `selectProcess` | arrow | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:7385` | 33 |
-| `selectedOneMore` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:7551` | 71 |
-| `tmpAdd` | arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:7554` | 6 |
-| `selectProcess` | arrow | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:7651` | 35 |
-| `selectedOneLess` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:7869` | 51 |
-| `deselectProcess` | arrow | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:7896` | 28 |
-| `updateScores` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:8103` | 37 |
-| `selectObjectL` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:8363` | 52 |
-| `selectedOneMoreL` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:8652` | 51 |
-| `selectedOneLessL` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:8962` | 21 |
-| `activateProc` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:9014` | 16 |
-| `loadActivated` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:9065` | 1 |
-| `duplicateRow` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:9069` | 40 |
-| `getDataURL` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:9350` | 2 |
-| `isDataURL` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:9354` | 2 |
-| `removeNulls` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:9606` | 2 |
-| `initFilterStyling` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:9623` | 21 |
-| `initPrivateStyling` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:9644` | 16 |
-| `loadFromDisk` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:9794` | 6 |
-| `exportData` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:9886` | 6 |
-| `importRequirement` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:9909` | 3 |
-| `importChoice` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:9935` | 7 |
-| `importData` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:10020` | 37 |
-| `getMimeFromBlob` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:10435` | 1 |
-| `compareVersion` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:10445` | 0 |
-| `initializeApp` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:10470` | 121 |
-| `replaceFields` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:11444` | 0 |
-| `replaceImages` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:11457` | 22 |
-| `waitForImagesToLoad` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:11536` | 0 |
-| `forceEagerImageLoading` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:11548` | 0 |
-| `copyComputedStyles` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:11558` | 0 |
-| `deepCopyStyles` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:11569` | 0 |
-| `waitForBorderImagesToLoad` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:11579` | 1 |
-| `waitForRenderFrames` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:11602` | 1 |
-| `next` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:11605` | 1 |
-| `downloadAsImage` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:11612` | 21 |
-| `filter` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:11694` | 2 |
-| `filter` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:11723` | 2 |
-| `isMediaSupport` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:11761` | 1 |
-| `toggleTheme` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:11771` | 2 |
-| `setShortcut` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:11813` | 2 |
-| `applyTemplate` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:11831` | 6 |
-| `revertTemplate` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:11839` | 7 |
-| `applyWidth` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:11853` | 9 |
-| `revertWidth` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:11863` | 9 |
-| `getDate` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:11879` | 2 |
-| `scrollToLastRow` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:11890` | 2 |
-| `tryScroll` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:11895` | 1 |
-| `applyCustomCSS` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:11909` | 5 |
-| `hexToRgba` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:11928` | 1 |
-| `rgbToHex` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:11939` | 1 |
-| `toggleAltMenu` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:11950` | 2 |
-| `removeAnchor` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:11954` | 6 |
-| `pasteObject` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:11964` | 29 |
-| `clearClipboard` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:12094` | 12 |
-| `closestByClassPrefix` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:12127` | 1 |
-| `copyObject` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:12143` | 9 |
-| `copyScores` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:12162` | 7 |
-| `pasteScore` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:12179` | 7 |
-| `copyAddons` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:12194` | 6 |
-| `pasteAddon` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:12210` | 20 |
-| `copyRequireds` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:12253` | 8 |
-| `pasteRequired` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:12269` | 6 |
-| `copyGroups` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:12282` | 7 |
-| `pasteGroup` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:12297` | 9 |
-| `copyDesignGroups` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:12315` | 6 |
-| `pasteDesignGroup` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:12330` | 7 |
-| `choiceContext` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:12348` | 12 |
-| `requiredContext` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:12369` | 12 |
-| `scoreContext` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:12390` | 12 |
-| `addonContext` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:12411` | 11 |
-| `groupContext` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:12432` | 8 |
-| `dGroupContext` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:12449` | 7 |
+| `copy` | property-arrow | no | no | `ICCPlus/src/lib/store/editor.svelte.ts:18` | 1 |
+| `paste` | property-arrow | no | no | `ICCPlus/src/lib/store/editor.svelte.ts:19` | 1 |
+| `clear` | property-arrow | no | no | `ICCPlus/src/lib/store/editor.svelte.ts:20` | 1 |
+| `export` | property-arrow | no | no | `ICCPlus/src/lib/store/editor.svelte.ts:21` | 1 |
+| `getRows` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:52` | 1 |
+| `getChoices` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:55` | 1 |
+| `getBackpackRows` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:58` | 1 |
+| `getBackpackChoices` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:61` | 1 |
+| `getGroups` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:64` | 1 |
+| `getPointTypes` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:67` | 1 |
+| `getVariables` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:70` | 1 |
+| `getWords` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:73` | 1 |
+| `getGlobalRequirement` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:76` | 1 |
+| `getDesignGroups` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:79` | 1 |
+| `getSelectables` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:82` | 1 |
+| `getBackpackSelectables` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:85` | 1 |
+| `getChoicesAndVariables` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:88` | 1 |
+| `getSoundEffects` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:91` | 1 |
+| `autoSave` | function | yes | yes | `ICCPlus/src/lib/store/editor.svelte.ts:95` | 12 |
+| `getOldAutoSave` | function | no | yes | `ICCPlus/src/lib/store/editor.svelte.ts:147` | 0 |
+| `setOldSave` | function | no | yes | `ICCPlus/src/lib/store/editor.svelte.ts:196` | 2 |
+| `initStoreSaves` | function | yes | yes | `ICCPlus/src/lib/store/editor.svelte.ts:214` | 8 |
+| `getPointTypeLabel` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:266` | 3 |
+| `getGroupLabel` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:273` | 4 |
+| `getRowLabel` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:280` | 5 |
+| `getGlobalReqLabel` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:290` | 4 |
+| `getDesignLabel` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:297` | 4 |
+| `getSfxLabel` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:304` | 3 |
+| `getWordLabel` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:311` | 3 |
+| `getChoiceAndVariableLabel` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:318` | 6 |
+| `loadFromDisk` | function | yes | yes | `ICCPlus/src/lib/store/editor.svelte.ts:335` | 6 |
+| `exportData` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:427` | 8 |
+| `importRequirement` | function | no | no | `ICCPlus/src/lib/store/editor.svelte.ts:451` | 3 |
+| `importChoice` | function | no | no | `ICCPlus/src/lib/store/editor.svelte.ts:477` | 7 |
+| `importData` | function | yes | yes | `ICCPlus/src/lib/store/editor.svelte.ts:562` | 38 |
+| `getMimeFromBlob` | function | no | no | `ICCPlus/src/lib/store/editor.svelte.ts:1029` | 1 |
+| `replaceFields` | function | no | no | `ICCPlus/src/lib/store/editor.svelte.ts:1039` | 0 |
+| `replaceImages` | function | no | no | `ICCPlus/src/lib/store/editor.svelte.ts:1052` | 22 |
+| `setShortcut` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:1132` | 2 |
+| `getDate` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:1151` | 2 |
+| `scrollToLastRow` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:1163` | 2 |
+| `tryScroll` | function | no | no | `ICCPlus/src/lib/store/editor.svelte.ts:1168` | 1 |
+| `rgbToHex` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:1183` | 1 |
+| `toggleAltMenu` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:1195` | 2 |
+| `removeAnchor` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:1200` | 6 |
+| `pasteObject` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:1211` | 29 |
+| `clearClipboard` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:1342` | 12 |
+| `copyObject` | function | no | no | `ICCPlus/src/lib/store/editor.svelte.ts:1376` | 9 |
+| `copyScores` | function | no | no | `ICCPlus/src/lib/store/editor.svelte.ts:1395` | 7 |
+| `pasteScore` | function | no | no | `ICCPlus/src/lib/store/editor.svelte.ts:1412` | 7 |
+| `copyAddons` | function | no | no | `ICCPlus/src/lib/store/editor.svelte.ts:1427` | 6 |
+| `pasteAddon` | function | no | no | `ICCPlus/src/lib/store/editor.svelte.ts:1443` | 20 |
+| `copyRequireds` | function | no | no | `ICCPlus/src/lib/store/editor.svelte.ts:1486` | 8 |
+| `pasteRequired` | function | no | no | `ICCPlus/src/lib/store/editor.svelte.ts:1502` | 6 |
+| `copyGroups` | function | no | no | `ICCPlus/src/lib/store/editor.svelte.ts:1515` | 7 |
+| `pasteGroup` | function | no | no | `ICCPlus/src/lib/store/editor.svelte.ts:1530` | 9 |
+| `copyDesignGroups` | function | no | no | `ICCPlus/src/lib/store/editor.svelte.ts:1548` | 6 |
+| `pasteDesignGroup` | function | no | no | `ICCPlus/src/lib/store/editor.svelte.ts:1563` | 7 |
+| `choiceContext` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:1581` | 12 |
+| `requiredContext` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:1602` | 12 |
+| `scoreContext` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:1623` | 12 |
+| `addonContext` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:1644` | 11 |
+| `groupContext` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:1665` | 8 |
+| `dGroupContext` | function | yes | no | `ICCPlus/src/lib/store/editor.svelte.ts:1682` | 7 |
+| `update` | arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:804` | 0 |
+| `getSearchables` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:827` | 1 |
+| `createCyoaPlusDB` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:835` | 0 |
+| `getOldDB` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:860` | 0 |
+| `getDB` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:869` | 8 |
+| `delay` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1116` | 1 |
+| `cleanup` | arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:1125` | 0 |
+| `onAbort` | arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:1130` | 0 |
+| `buildAutoSave` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:1144` | 11 |
+| `saveToSlot` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:1193` | 5 |
+| `deleteSlot` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:1217` | 5 |
+| `loadFromSlot` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:1241` | 1 |
+| `initBuildSaves` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:1252` | 7 |
+| `getSelectedObjectId` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1296` | 22 |
+| `getTimestamp` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1376` | 1 |
+| `getChoiceLabel` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1388` | 5 |
+| `getReqText` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:1401` | 18 |
+| `getChoiceTitle` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1492` | 5 |
+| `checkInitId` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:1500` | 1 |
+| `generateId` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1504` | 5 |
+| `objectWidthToNum` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1521` | 1 |
+| `widthToNum` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1539` | 1 |
+| `fixedWidth` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1563` | 1 |
+| `checkWordChange` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:1583` | 4 |
+| `getCombinedRegex` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:1592` | 3 |
+| `replaceText` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1600` | 14 |
+| `getStyling` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1628` | 16 |
+| `checkDupId` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1720` | 2 |
+| `checkPointEnable` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1728` | 8 |
+| `checkActivated` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1746` | 2 |
+| `getPriority` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:1756` | 2 |
+| `evaluateNode` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:1769` | 3 |
+| `getMoreValue` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:1786` | 21 |
+| `checkReq` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:1841` | 38 |
+| `checkRequirements` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:2041` | 2 |
+| `wrapYoutubePlayer` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:2061` | 4 |
+| `load` | method | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2064` | 1 |
+| `play` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2073` | 0 |
+| `pause` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2074` | 0 |
+| `stop` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2075` | 0 |
+| `mute` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2076` | 0 |
+| `unMute` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2077` | 0 |
+| `setVolume` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2079` | 0 |
+| `isPlaying` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2081` | 0 |
+| `isStopped` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2082` | 0 |
+| `isMuted` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2083` | 0 |
+| `seekTo` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2085` | 0 |
+| `getCurrentTime` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2090` | 0 |
+| `getDuration` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2091` | 0 |
+| `getPlayerState` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2092` | 0 |
+| `getTitle` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2094` | 1 |
+| `getId` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2096` | 0 |
+| `wrapAudioPlayer` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:2100` | 6 |
+| `load` | method | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2121` | 2 |
+| `play` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2129` | 1 |
+| `pause` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2134` | 1 |
+| `stop` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2135` | 1 |
+| `mute` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2140` | 1 |
+| `unMute` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2144` | 1 |
+| `setVolume` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2149` | 2 |
+| `isPlaying` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2156` | 1 |
+| `isStopped` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2157` | 0 |
+| `isMuted` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2158` | 0 |
+| `seekTo` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2160` | 1 |
+| `getCurrentTime` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2171` | 1 |
+| `getDuration` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2172` | 1 |
+| `getPlayerState` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2173` | 1 |
+| `getTitle` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2175` | 1 |
+| `getId` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2176` | 1 |
+| `createAudioPlayer` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2180` | 1 |
+| `retryAudioPlayer` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2193` | 2 |
+| `bgmFadeIn` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2204` | 20 |
+| `bgmPlay` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2205` | 3 |
+| `playProc` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2213` | 19 |
+| `bgmFadeOut` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2325` | 12 |
+| `playBgm` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:2391` | 14 |
+| `loadYouTubeAPI` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:2469` | 1 |
+| `initYoutubePlayer` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:2482` | 8 |
+| `onReady` | property-arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2490` | 6 |
+| `base64ToArrayBuffer` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2513` | 0 |
+| `getCtx` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:2524` | 0 |
+| `initSfx` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:2529` | 2 |
+| `loadSfx` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:2543` | 2 |
+| `playSfx` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:2551` | 5 |
+| `playSfxOnSelect` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:2571` | 11 |
+| `playSfxOnDeselect` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:2603` | 11 |
+| `initStyling` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:2635` | 71 |
+| `calcStackDiscount` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:2669` | 3 |
+| `deleteDiscount` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:2680` | 22 |
+| `emptyDiscount` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:2704` | 25 |
+| `fillDiscount` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:2823` | 17 |
+| `deselectDiscount` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:2938` | 26 |
+| `selectDiscount` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:3091` | 53 |
+| `expDiscount` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:3234` | 10 |
+| `checkPoints` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:3252` | 47 |
+| `checkAddons` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:3586` | 12 |
+| `setScoreValue` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:3618` | 15 |
+| `cleanActivated` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:3675` | 105 |
+| `deselectProc` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:3678` | 16 |
+| `clearProc` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:3703` | 32 |
+| `selectForceActivate` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:4048` | 19 |
+| `deselectTempActivate` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:4119` | 7 |
+| `deselectForceActivate` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:4146` | 16 |
+| `selectForceRandomActivate` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:4215` | 18 |
+| `removeCount` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:4293` | 12 |
+| `addCount` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:4350` | 16 |
+| `updateCount` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:4418` | 14 |
+| `deselectUpdateScore` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:4468` | 47 |
+| `selectUpdateScore` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:4892` | 51 |
+| `registerPendingDeselect` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:5358` | 2 |
+| `cancelPendingDeselect` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:5364` | 2 |
+| `releasePendingDeselect` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:5375` | 2 |
+| `registerPendingForcedDeselect` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:5379` | 5 |
+| `releasePendingForcedDeselect` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:5401` | 1 |
+| `cancelPendingForcedDeselect` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:5423` | 5 |
+| `registerPendingForcedSelection` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:5450` | 3 |
+| `releasePendingForcedSelection` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:5476` | 1 |
+| `cancelPendingForcedSelection` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:5498` | 3 |
+| `runDetachedChoiceTask` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:5518` | 3 |
+| `isSameTempActivationRequest` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:5524` | 0 |
+| `beginSelectionMutation` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:5534` | 0 |
+| `waitForSelectionDelay` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:5538` | 0 |
+| `endSelectionMutation` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:5551` | 0 |
+| `activateTempChoices` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:5569` | 12 |
+| `clearWordDialog` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:5669` | 8 |
+| `clearImgDialog` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:5680` | 5 |
+| `openWordDialog` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:5688` | 9 |
+| `openImgDialog` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:5712` | 7 |
+| `delayProc` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:5733` | 1 |
+| `abort` | arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:5739` | 1 |
+| `cancelDelayProc` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:5752` | 0 |
+| `deselectDiscountOther` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:5757` | 11 |
+| `selectDiscountOther` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:5802` | 11 |
+| `deselectCalculateScore` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:5847` | 29 |
+| `selectCalculateScore` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:5937` | 23 |
+| `deselectActivateOther` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:6011` | 22 |
+| `selectActivateOther` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:6147` | 18 |
+| `activateTarget` | arrow | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:6158` | 9 |
+| `selectDeactivateOther` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:6216` | 13 |
+| `deselectMissingReq` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:6275` | 14 |
+| `deselectModifyPoint` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:6322` | 16 |
+| `selectModifyPoint` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:6492` | 23 |
+| `setVariables` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:6580` | 8 |
+| `addAllowedChoice` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:6603` | 14 |
+| `deselectEffectProc` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:6638` | 47 |
+| `selectEffectProc` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:6865` | 48 |
+| `play` | arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:6867` | 4 |
+| `deselectHideContent` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:7051` | 13 |
+| `selectHideContent` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:7097` | 14 |
+| `selectScroll` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:7144` | 15 |
+| `checkAddonDeselectable` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:7189` | 10 |
+| `checkDeselectable` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:7219` | 1 |
+| `checkSelectable` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:7228` | 33 |
+| `addTempActivationRequest` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:7325` | 4 |
+| `applyForcedActivation` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:7344` | 8 |
+| `deselectObject` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:7357` | 49 |
+| `getDeselectSignal` | arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:7369` | 1 |
+| `deselectProcess` | arrow | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:7390` | 31 |
+| `selectObject` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:7577` | 64 |
+| `tmpAdd` | arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:7585` | 4 |
+| `selectProcess` | arrow | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:7675` | 28 |
+| `selectedOneMore` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:7840` | 70 |
+| `tmpAdd` | arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:7847` | 4 |
+| `selectProcess` | arrow | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:7937` | 35 |
+| `selectedOneLess` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:8173` | 52 |
+| `deselectProcess` | arrow | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:8202` | 28 |
+| `updateScores` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:8415` | 37 |
+| `selectObjectL` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:8676` | 52 |
+| `selectedOneMoreL` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:8969` | 51 |
+| `selectedOneLessL` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:9283` | 21 |
+| `activateProc` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:9336` | 16 |
+| `loadActivated` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:9388` | 1 |
+| `duplicateRow` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:9393` | 40 |
+| `getDataURL` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:9675` | 2 |
+| `isDataURL` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:9680` | 2 |
+| `removeNulls` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:9970` | 2 |
+| `initFilterStyling` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:9988` | 21 |
+| `initPrivateStyling` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:10010` | 16 |
+| `compareVersion` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:10161` | 0 |
+| `migrateReq` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:10187` | 12 |
+| `migrateComparison` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:10188` | 11 |
+| `initializeApp` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:10248` | 122 |
+| `waitForImagesToLoad` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:11228` | 1 |
+| `forceEagerImageLoading` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:11240` | 0 |
+| `waitForBorderImagesToLoad` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:11250` | 2 |
+| `waitForRenderFrames` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:11274` | 1 |
+| `next` | function | no | no | `ICCPlus/src/lib/store/store.svelte.ts:11277` | 1 |
+| `findUnexportableImageUrls` | function | no | yes | `ICCPlus/src/lib/store/store.svelte.ts:11285` | 4 |
+| `downloadAsImage` | function | yes | yes | `ICCPlus/src/lib/store/store.svelte.ts:11311` | 23 |
+| `captureFilter` | arrow | no | no | `ICCPlus/src/lib/store/store.svelte.ts:11328` | 1 |
+| `isMediaSupport` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:11474` | 1 |
+| `toggleTheme` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:11485` | 2 |
+| `applyTemplate` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:11528` | 6 |
+| `revertTemplate` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:11537` | 7 |
+| `applyWidth` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:11552` | 9 |
+| `revertWidth` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:11563` | 9 |
+| `applyCustomCSS` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:11579` | 5 |
+| `hexToRgba` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:11600` | 1 |
+| `closestByClassPrefix` | function | yes | no | `ICCPlus/src/lib/store/store.svelte.ts:11611` | 1 |
 | `e` | function | no | no | `ICCPlus/src/lib/utils/canvas-size.esm.min.js:8` | 2 |
 | `i` | function | no | no | `ICCPlus/src/lib/utils/canvas-size.esm.min.js:8` | 1 |
 | `o` | function | no | no | `ICCPlus/src/lib/utils/canvas-size.esm.min.js:8` | 3 |
@@ -1483,18 +1536,9 @@ the field-level occurrence map and UI strings.
 | `maxHeight` | method | no | no | `ICCPlus/src/lib/utils/canvas-size.esm.min.js:8` | 1 |
 | `maxWidth` | method | no | no | `ICCPlus/src/lib/utils/canvas-size.esm.min.js:8` | 1 |
 | `test` | method | no | no | `ICCPlus/src/lib/utils/canvas-size.esm.min.js:8` | 1 |
-| `getSelectedObjectName` | function | no | no | `ICCPlus/src/lib/viewer/AppBuildForm.svelte:51` | 13 |
 | `saveProcess` | function | no | no | `ICCPlus/src/lib/viewer/AppGlobalSettings.svelte:279` | 0 |
 | `allowDeselectInBackpack` | function | no | no | `ICCPlus/src/lib/viewer/AppGlobalSettings.svelte:286` | 6 |
-| `setFilters` | function | no | no | `ICCPlus/src/lib/viewer/AppObject.svelte:552` | 82 |
-| `objectWidthClass` | function | no | no | `ICCPlus/src/lib/viewer/AppObject.svelte:665` | 8 |
-| `handleCounter` | function | no | yes | `ICCPlus/src/lib/viewer/AppObject.svelte:688` | 11 |
-| `activateObject` | function | no | no | `ICCPlus/src/lib/viewer/AppObject.svelte:712` | 17 |
-| `copyTooltip` | function | no | no | `ICCPlus/src/lib/viewer/AppObject.svelte:749` | 5 |
-| `renderIcon` | function | no | no | `ICCPlus/src/lib/viewer/AppPointBar.svelte:72` | 8 |
-| `deselectAll` | function | no | yes | `ICCPlus/src/lib/viewer/AppRow.svelte:372` | 7 |
-| `buttonActivate` | function | no | no | `ICCPlus/src/lib/viewer/AppRow.svelte:401` | 38 |
-| `copyTooltip` | function | no | no | `ICCPlus/src/lib/viewer/AppRow.svelte:548` | 5 |
+| `objectWidthClass` | function | no | no | `ICCPlus/src/lib/viewer/AppObject.svelte:33` | 8 |
 | `action` | property-arrow | no | no | `ICCPlus/src/lib/viewer/AppSaveLoad.svelte:138` | 0 |
 | `beforeClosed` | function | no | no | `ICCPlus/src/lib/viewer/AppSaveLoad.svelte:158` | 1 |
 | `loadApp` | function | no | yes | `ICCPlus/src/lib/viewer/AppSaveLoad.svelte:163` | 3 |
@@ -1505,57 +1549,45 @@ the field-level occurrence map and UI strings.
 | `removeSave` | function | no | no | `ICCPlus/src/lib/viewer/AppSaveLoad.svelte:219` | 1 |
 | `getChoiceLabel` | function | no | no | `ICCPlus/src/lib/viewer/AppSearchForm.svelte:111` | 2 |
 | `beforeClose` | function | no | no | `ICCPlus/src/lib/viewer/DlgCommon.svelte:59` | 1 |
-| `addonWidthClass` | function | no | no | `ICCPlus/src/lib/viewer/Object/ObjectAddon.svelte:616` | 4 |
-| `copyTooltip` | function | no | no | `ICCPlus/src/lib/viewer/Object/ObjectAddon.svelte:637` | 4 |
-| `getRadius` | function | no | no | `ICCPlus/src/lib/viewer/Object/ObjectAddon.svelte:649` | 5 |
-| `handleCounter` | function | no | yes | `ICCPlus/src/lib/viewer/Object/ObjectAddon.svelte:689` | 12 |
-| `activateObject` | function | no | no | `ICCPlus/src/lib/viewer/Object/ObjectAddon.svelte:712` | 17 |
-| `clickCounterPlus` | function | no | no | `ICCPlus/src/lib/viewer/Object/ObjectMultiChoice.svelte:95` | 0 |
-| `clickCounterMinus` | function | no | no | `ICCPlus/src/lib/viewer/Object/ObjectMultiChoice.svelte:99` | 0 |
-| `handleSliderUp` | function | no | yes | `ICCPlus/src/lib/viewer/Object/ObjectMultiChoice.svelte:103` | 1 |
-| `blur` | arrow | no | no | `ICCPlus/src/lib/viewer/Object/ObjectMultiChoice.svelte:104` | 1 |
-| `clickNumber` | function | no | no | `ICCPlus/src/lib/viewer/Object/ObjectMultiChoice.svelte:130` | 4 |
-| `handleManually` | function | no | yes | `ICCPlus/src/lib/viewer/Object/ObjectMultiChoice.svelte:138` | 2 |
-| `isPointtypeActivated` | function | no | no | `ICCPlus/src/lib/viewer/Object/ObjectScore.svelte:263` | 7 |
-| `action` | property-arrow | no | no | `ICCPlus/src/lib/viewer/ViewerMain.svelte:203` | 0 |
-| `buildContext` | function | no | no | `ICCPlus/src/lib/viewer/ViewerMain.svelte:305` | 2 |
-| `calTime` | function | no | no | `ICCPlus/src/lib/viewer/ViewerMain.svelte:312` | 0 |
-| `toggleTheme` | function | no | no | `ICCPlus/src/lib/viewer/ViewerMain.svelte:322` | 1 |
-| `rowWidthClass` | function | no | no | `ICCPlus/src/lib/viewer/ViewerMain.svelte:346` | 4 |
-| `handlePlayButton` | function | no | no | `ICCPlus/src/lib/viewer/ViewerMain.svelte:352` | 5 |
-| `handleStopButton` | function | no | no | `ICCPlus/src/lib/viewer/ViewerMain.svelte:397` | 3 |
-| `handleMuteButton` | function | no | no | `ICCPlus/src/lib/viewer/ViewerMain.svelte:412` | 2 |
-| `handlePlaybarDown` | function | no | no | `ICCPlus/src/lib/viewer/ViewerMain.svelte:425` | 2 |
-| `handlePlaybarUp` | function | no | no | `ICCPlus/src/lib/viewer/ViewerMain.svelte:433` | 4 |
-| `handleVolumebarDown` | function | no | no | `ICCPlus/src/lib/viewer/ViewerMain.svelte:445` | 0 |
-| `handleVolumebarUp` | function | no | no | `ICCPlus/src/lib/viewer/ViewerMain.svelte:449` | 3 |
+| `action` | property-arrow | no | no | `ICCPlus/src/lib/viewer/ViewerMain.svelte:204` | 0 |
+| `buildContext` | function | no | no | `ICCPlus/src/lib/viewer/ViewerMain.svelte:306` | 2 |
+| `calTime` | function | no | no | `ICCPlus/src/lib/viewer/ViewerMain.svelte:313` | 0 |
+| `toggleTheme` | function | no | no | `ICCPlus/src/lib/viewer/ViewerMain.svelte:323` | 1 |
+| `rowWidthClass` | function | no | no | `ICCPlus/src/lib/viewer/ViewerMain.svelte:347` | 4 |
+| `handlePlayButton` | function | no | no | `ICCPlus/src/lib/viewer/ViewerMain.svelte:353` | 5 |
+| `handleStopButton` | function | no | no | `ICCPlus/src/lib/viewer/ViewerMain.svelte:398` | 3 |
+| `handleMuteButton` | function | no | no | `ICCPlus/src/lib/viewer/ViewerMain.svelte:413` | 2 |
+| `handlePlaybarDown` | function | no | no | `ICCPlus/src/lib/viewer/ViewerMain.svelte:426` | 2 |
+| `handlePlaybarUp` | function | no | no | `ICCPlus/src/lib/viewer/ViewerMain.svelte:434` | 4 |
+| `handleVolumebarDown` | function | no | no | `ICCPlus/src/lib/viewer/ViewerMain.svelte:446` | 0 |
+| `handleVolumebarUp` | function | no | no | `ICCPlus/src/lib/viewer/ViewerMain.svelte:450` | 3 |
 | `beforeunloadHandler` | arrow | no | no | `ICCPlus/src/main.ts:12` | 0 |
 | `assetFileNames` | property-arrow | no | no | `ICCPlus/vite.config.desktop.ts:32` | 2 |
-| `assetFileNames` | property-arrow | no | no | `ICCPlus/vite.config.ts:53` | 2 |
+| `assetFileNames` | property-arrow | no | no | `ICCPlus/vite.config.ts:49` | 2 |
 | `replacer` | arrow | no | no | `ICCPlus_Viewer/add-comment.js:23` | 1 |
-| `getImportedChunks` | function | no | no | `ICCPlus_Viewer/build-core.js:19` | 0 |
-| `visit` | function | no | no | `ICCPlus_Viewer/build-core.js:23` | 0 |
+| `getImportedChunks` | function | no | no | `ICCPlus_Viewer/build-core.js:21` | 0 |
+| `visit` | function | no | no | `ICCPlus_Viewer/build-core.js:25` | 0 |
 | `autoModeWatcher` | function | no | no | `ICCPlus_Viewer/src/App.svelte:27` | 1 |
-| `loadImagesSequentially` | function | no | yes | `ICCPlus_Viewer/src/App.svelte:61` | 0 |
+| `loadImagesSequentially` | function | no | yes | `ICCPlus_Viewer/src/App.svelte:61` | 1 |
 | `checkAvifSupport` | function | no | yes | `ICCPlus_Viewer/src/App.svelte:83` | 5 |
 | `loadProject` | function | no | yes | `ICCPlus_Viewer/src/App.svelte:103` | 8 |
-| `performSearch` | function | no | yes | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:482` | 2 |
-| `selectOption` | function | no | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:511` | 4 |
-| `deselectOption` | function | no | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:551` | 4 |
-| `toggleOption` | function | no | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:576` | 2 |
-| `isInViewport` | function | no | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:592` | 2 |
-| `getActiveMenuItems` | function | no | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:604` | 1 |
-| `handleTextfieldKeydown` | function | no | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:613` | 2 |
-| `handleElementBlur` | function | no | yes | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:662` | 2 |
-| `isInputFocused` | function | no | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:699` | 1 |
-| `focus` | function | yes | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:710` | 2 |
-| `blur` | function | yes | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:722` | 4 |
-| `getElement` | function | yes | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:738` | 1 |
-| `isExpanded` | function | yes | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:742` | 1 |
-| `selectAll` | function | no | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:746` | 6 |
-| `selectProc` | function | no | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:747` | 0 |
-| `handleScroll` | function | no | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:777` | 0 |
-| `getLabel` | function | no | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:784` | 0 |
+| `performSearch` | function | no | yes | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:484` | 2 |
+| `selectOption` | function | no | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:513` | 4 |
+| `deselectOption` | function | no | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:553` | 4 |
+| `toggleOption` | function | no | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:578` | 2 |
+| `isInViewport` | function | no | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:594` | 2 |
+| `getActiveMenuItems` | function | no | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:606` | 1 |
+| `handleTextfieldKeydown` | function | no | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:615` | 2 |
+| `handleElementBlur` | function | no | yes | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:664` | 2 |
+| `isInputFocused` | function | no | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:701` | 1 |
+| `focus` | function | yes | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:712` | 2 |
+| `blur` | function | yes | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:724` | 4 |
+| `getElement` | function | yes | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:740` | 1 |
+| `isExpanded` | function | yes | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:744` | 1 |
+| `selectAll` | function | no | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:748` | 6 |
+| `selectProc` | function | no | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:749` | 0 |
+| `handleScroll` | function | no | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:779` | 0 |
+| `getLabel` | function | no | no | `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte:786` | 0 |
 | `setSelectedText` | function | no | no | `ICCPlus_Viewer/src/lib/custom/select/Option.svelte:57` | 0 |
 | `getElement` | function | yes | no | `ICCPlus_Viewer/src/lib/custom/select/Option.svelte:63` | 1 |
 | `uninitializedValue` | arrow | no | no | `ICCPlus_Viewer/src/lib/custom/select/Select.svelte:289` | 0 |
@@ -2020,6 +2052,31 @@ the field-level occurrence map and UI strings.
 | `show` | function | no | no | `ICCPlus_Viewer/src/lib/custom/tooltip/store.svelte.ts:21` | 5 |
 | `hide` | function | no | no | `ICCPlus_Viewer/src/lib/custom/tooltip/store.svelte.ts:41` | 0 |
 | `destroy` | method | no | no | `ICCPlus_Viewer/src/lib/custom/tooltip/store.svelte.ts:55` | 1 |
+| `getSelectedObjectName` | function | no | no | `ICCPlus_Viewer/src/lib/shared/AppBuildForm.svelte:69` | 13 |
+| `compressString` | function | no | yes | `ICCPlus_Viewer/src/lib/shared/AppBuildForm.svelte:145` | 0 |
+| `decompressString` | function | no | yes | `ICCPlus_Viewer/src/lib/shared/AppBuildForm.svelte:158` | 0 |
+| `loadBuild` | function | no | yes | `ICCPlus_Viewer/src/lib/shared/AppBuildForm.svelte:167` | 0 |
+| `renderIcon` | function | no | no | `ICCPlus_Viewer/src/lib/shared/AppPointBar.svelte:72` | 8 |
+| `addonWidthClass` | function | no | no | `ICCPlus_Viewer/src/lib/shared/ViewAddon.svelte:621` | 4 |
+| `copyTooltip` | function | no | no | `ICCPlus_Viewer/src/lib/shared/ViewAddon.svelte:642` | 4 |
+| `getRadius` | function | no | no | `ICCPlus_Viewer/src/lib/shared/ViewAddon.svelte:654` | 5 |
+| `handleCounter` | function | no | yes | `ICCPlus_Viewer/src/lib/shared/ViewAddon.svelte:694` | 12 |
+| `activateObject` | function | no | no | `ICCPlus_Viewer/src/lib/shared/ViewAddon.svelte:717` | 17 |
+| `clickCounterPlus` | function | no | no | `ICCPlus_Viewer/src/lib/shared/ViewMultiChoice.svelte:95` | 0 |
+| `clickCounterMinus` | function | no | no | `ICCPlus_Viewer/src/lib/shared/ViewMultiChoice.svelte:99` | 0 |
+| `handleSliderUp` | function | no | yes | `ICCPlus_Viewer/src/lib/shared/ViewMultiChoice.svelte:103` | 1 |
+| `blur` | arrow | no | no | `ICCPlus_Viewer/src/lib/shared/ViewMultiChoice.svelte:104` | 1 |
+| `clickNumber` | function | no | no | `ICCPlus_Viewer/src/lib/shared/ViewMultiChoice.svelte:130` | 4 |
+| `handleManually` | function | no | yes | `ICCPlus_Viewer/src/lib/shared/ViewMultiChoice.svelte:138` | 2 |
+| `setFilters` | function | no | no | `ICCPlus_Viewer/src/lib/shared/ViewObject.svelte:538` | 82 |
+| `objectWidthClass` | function | no | no | `ICCPlus_Viewer/src/lib/shared/ViewObject.svelte:651` | 8 |
+| `handleCounter` | function | no | yes | `ICCPlus_Viewer/src/lib/shared/ViewObject.svelte:674` | 11 |
+| `activateObject` | function | no | no | `ICCPlus_Viewer/src/lib/shared/ViewObject.svelte:698` | 17 |
+| `copyTooltip` | function | no | no | `ICCPlus_Viewer/src/lib/shared/ViewObject.svelte:735` | 5 |
+| `deselectAll` | function | no | yes | `ICCPlus_Viewer/src/lib/shared/ViewRow.svelte:207` | 7 |
+| `buttonActivate` | function | no | no | `ICCPlus_Viewer/src/lib/shared/ViewRow.svelte:236` | 38 |
+| `copyTooltip` | function | no | no | `ICCPlus_Viewer/src/lib/shared/ViewRow.svelte:383` | 5 |
+| `isPointtypeActivated` | function | no | no | `ICCPlus_Viewer/src/lib/shared/ViewScore.svelte:274` | 7 |
 | `ready` | method | no | no | `ICCPlus_Viewer/src/lib/store/ImageUpload.svelte:196` | 2 |
 | `setCropPosition` | function | no | no | `ICCPlus_Viewer/src/lib/store/ImageUpload.svelte:232` | 1 |
 | `beforeClose` | function | no | no | `ICCPlus_Viewer/src/lib/store/ImageUpload.svelte:281` | 0 |
@@ -2053,187 +2110,206 @@ the field-level occurrence map and UI strings.
 | `setOrientation` | function | no | no | `ICCPlus_Viewer/src/lib/store/PictureInput.svelte:471` | 0 |
 | `getEXIFOrientation` | function | no | no | `ICCPlus_Viewer/src/lib/store/PictureInput.svelte:482` | 0 |
 | `preloadImage` | function | no | no | `ICCPlus_Viewer/src/lib/store/PictureInput.svelte:514` | 4 |
-| `update` | arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:804` | 0 |
-| `getSearchables` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:815` | 1 |
-| `getSoundEffects` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:818` | 1 |
-| `createCyoaPlusDB` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:823` | 0 |
-| `getOldDB` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:847` | 0 |
-| `getDB` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:855` | 7 |
-| `delay` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1098` | 0 |
-| `cleanup` | arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1107` | 0 |
-| `onAbort` | arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1112` | 0 |
-| `buildAutoSave` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1125` | 10 |
-| `saveToSlot` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1173` | 5 |
-| `deleteSlot` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1192` | 5 |
-| `loadFromSlot` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1211` | 1 |
-| `initBuildSaves` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1221` | 7 |
-| `getSelectedObjectId` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1264` | 22 |
-| `getTimestamp` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1343` | 1 |
-| `getChoiceLabel` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1354` | 5 |
-| `getReqText` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1366` | 17 |
-| `getChoiceTitle` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1442` | 5 |
-| `checkInitId` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1449` | 1 |
-| `generateId` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1452` | 5 |
-| `objectWidthToNum` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1468` | 1 |
-| `widthToNum` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1485` | 1 |
-| `fixedWidth` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1508` | 1 |
-| `checkWordChange` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1526` | 4 |
-| `getCombinedRegex` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1534` | 3 |
-| `replaceText` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1541` | 14 |
-| `getStyling` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1568` | 16 |
-| `checkDupId` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1659` | 2 |
-| `checkPointEnable` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1666` | 8 |
-| `checkActivated` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1683` | 2 |
-| `getPriority` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1692` | 2 |
-| `evaluateNode` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1704` | 3 |
-| `checkReq` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1720` | 33 |
-| `checkRequirements` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1923` | 2 |
-| `wrapYoutubePlayer` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1941` | 4 |
-| `load` | method | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1944` | 1 |
-| `play` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1953` | 0 |
-| `pause` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1954` | 0 |
-| `stop` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1955` | 0 |
-| `mute` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1956` | 0 |
-| `unMute` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1957` | 0 |
-| `setVolume` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1959` | 0 |
-| `isPlaying` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1961` | 0 |
-| `isStopped` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1962` | 0 |
-| `isMuted` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1963` | 0 |
-| `seekTo` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1965` | 0 |
-| `getCurrentTime` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1970` | 0 |
-| `getDuration` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1971` | 0 |
-| `getPlayerState` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1972` | 0 |
-| `getTitle` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1974` | 1 |
-| `getId` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1976` | 0 |
-| `wrapAudioPlayer` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1979` | 5 |
-| `load` | method | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2000` | 1 |
-| `play` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2008` | 1 |
-| `pause` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2013` | 1 |
-| `stop` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2014` | 1 |
-| `mute` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2019` | 1 |
-| `unMute` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2023` | 1 |
-| `setVolume` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2028` | 2 |
-| `isPlaying` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2035` | 1 |
-| `isStopped` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2036` | 0 |
-| `isMuted` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2037` | 0 |
-| `seekTo` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2039` | 1 |
-| `getCurrentTime` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2050` | 1 |
-| `getDuration` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2051` | 1 |
-| `getPlayerState` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2052` | 1 |
-| `getTitle` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2054` | 1 |
-| `getId` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2055` | 1 |
-| `createAudioPlayer` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2058` | 1 |
-| `retryAudioPlayer` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2070` | 2 |
-| `bgmFadeIn` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2080` | 20 |
-| `bgmPlay` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2081` | 3 |
-| `playProc` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2089` | 19 |
-| `bgmFadeOut` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2200` | 12 |
-| `playBgm` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2265` | 14 |
-| `loadYouTubeAPI` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2342` | 1 |
-| `initYoutubePlayer` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2354` | 8 |
-| `onReady` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2362` | 6 |
-| `base64ToArrayBuffer` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2383` | 0 |
-| `getCtx` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2393` | 0 |
-| `initSfx` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2397` | 2 |
-| `loadSfx` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2410` | 2 |
-| `playSfx` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2417` | 5 |
-| `playSfxOnSelect` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2436` | 11 |
-| `playSfxOnDeselect` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2467` | 11 |
-| `initStyling` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2498` | 71 |
-| `calcStackDiscount` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2531` | 3 |
-| `deleteDiscount` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2541` | 22 |
-| `emptyDiscount` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2564` | 25 |
-| `fillDiscount` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2682` | 17 |
-| `deselectDiscount` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2796` | 26 |
-| `selectDiscount` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2948` | 51 |
-| `expDiscount` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:3089` | 10 |
-| `checkPoints` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:3106` | 47 |
-| `checkAddons` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:3439` | 12 |
-| `setScoreValue` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:3470` | 15 |
-| `cleanActivated` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:3527` | 104 |
-| `deselectProc` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:3530` | 16 |
-| `clearProc` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:3555` | 31 |
-| `selectForceActivate` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:3900` | 16 |
-| `deselectTempActivate` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:3936` | 7 |
-| `deselectForceActivate` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:3963` | 17 |
-| `selectForceRandomActivate` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:4026` | 18 |
-| `removeCount` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:4104` | 12 |
-| `addCount` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:4161` | 16 |
-| `updateCount` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:4229` | 14 |
-| `deselectUpdateScore` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:4279` | 46 |
-| `selectUpdateScore` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:4701` | 50 |
-| `activateTempChoices` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5157` | 12 |
-| `clearWordDialog` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5198` | 8 |
-| `clearImgDialog` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5209` | 5 |
-| `openWordDialog` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5217` | 9 |
-| `openImgDialog` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5241` | 7 |
-| `delayProc` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5262` | 0 |
-| `cancelDelayProc` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5266` | 0 |
-| `deselectDiscountOther` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5271` | 11 |
-| `selectDiscountOther` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5316` | 11 |
-| `deselectCalculateScore` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5361` | 29 |
-| `selectCalculateScore` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5451` | 23 |
-| `deselectActivateOther` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5525` | 14 |
-| `selectActivateOther` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5608` | 11 |
-| `selectDeactivateOther` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5657` | 13 |
-| `deselectMissingReq` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5716` | 14 |
-| `deselectModifyPoint` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5763` | 16 |
-| `selectModifyPoint` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5933` | 23 |
-| `setVariables` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:6021` | 8 |
-| `addAllowedChoice` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:6044` | 14 |
-| `deselectEffectProc` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:6079` | 47 |
-| `selectEffectProc` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:6306` | 48 |
-| `play` | arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:6308` | 4 |
-| `deselectHideContent` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:6492` | 13 |
-| `selectHideContent` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:6538` | 14 |
-| `selectScroll` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:6585` | 15 |
-| `checkAddonDeselectable` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:6630` | 10 |
-| `checkDeselectable` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:6660` | 1 |
-| `checkSelectable` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:6669` | 33 |
-| `deselectObject` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:6767` | 49 |
-| `deselectProcess` | arrow | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:6786` | 31 |
-| `selectObject` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:6971` | 66 |
-| `tmpAdd` | arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:6974` | 6 |
-| `selectProcess` | arrow | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:7070` | 33 |
-| `selectedOneMore` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:7236` | 71 |
-| `tmpAdd` | arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:7239` | 6 |
-| `selectProcess` | arrow | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:7336` | 35 |
-| `selectedOneLess` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:7554` | 51 |
-| `deselectProcess` | arrow | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:7581` | 28 |
-| `updateScores` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:7788` | 37 |
-| `selectObjectL` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:8048` | 52 |
-| `selectedOneMoreL` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:8337` | 51 |
-| `selectedOneLessL` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:8647` | 21 |
-| `activateProc` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:8699` | 16 |
-| `loadActivated` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:8750` | 1 |
-| `duplicateRow` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:8754` | 40 |
-| `getDataURL` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:9034` | 2 |
-| `isDataURL` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:9038` | 2 |
-| `isAvif` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:9042` | 2 |
-| `removeNulls` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:9297` | 2 |
-| `initFilterStyling` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:9314` | 21 |
-| `initPrivateStyling` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:9335` | 16 |
-| `compareVersion` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:9485` | 0 |
-| `initializeApp` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:9510` | 115 |
-| `waitForImagesToLoad` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:10429` | 0 |
-| `forceEagerImageLoading` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:10440` | 0 |
-| `copyComputedStyles` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:10448` | 0 |
-| `deepCopyStyles` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:10458` | 0 |
-| `waitForBorderImagesToLoad` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:10467` | 1 |
-| `waitForRenderFrames` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:10490` | 1 |
-| `next` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:10493` | 1 |
-| `downloadAsImage` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:10500` | 21 |
-| `filter` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:10582` | 2 |
-| `filter` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:10611` | 2 |
-| `isMediaSupport` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:10649` | 1 |
-| `toggleTheme` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:10659` | 2 |
-| `applyTemplate` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:10701` | 6 |
-| `revertTemplate` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:10709` | 7 |
-| `applyWidth` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:10723` | 9 |
-| `revertWidth` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:10733` | 9 |
-| `applyCustomCSS` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:10749` | 5 |
-| `hexToRgba` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:10768` | 1 |
-| `closestByClassPrefix` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:10779` | 1 |
+| `update` | arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:799` | 0 |
+| `getSearchables` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:811` | 1 |
+| `createCyoaPlusDB` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:819` | 0 |
+| `getOldDB` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:844` | 0 |
+| `getDB` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:853` | 8 |
+| `delay` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1100` | 1 |
+| `cleanup` | arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1109` | 0 |
+| `onAbort` | arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1114` | 0 |
+| `buildAutoSave` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1128` | 11 |
+| `saveToSlot` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1177` | 5 |
+| `deleteSlot` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1197` | 5 |
+| `loadFromSlot` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1217` | 1 |
+| `initBuildSaves` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1228` | 7 |
+| `getSelectedObjectId` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1272` | 22 |
+| `getTimestamp` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1352` | 1 |
+| `getChoiceLabel` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1364` | 5 |
+| `getReqText` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1377` | 18 |
+| `getChoiceTitle` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1468` | 5 |
+| `checkInitId` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1476` | 1 |
+| `generateId` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1480` | 5 |
+| `objectWidthToNum` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1497` | 1 |
+| `widthToNum` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1515` | 1 |
+| `fixedWidth` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1539` | 1 |
+| `checkWordChange` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1559` | 4 |
+| `getCombinedRegex` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1568` | 3 |
+| `replaceText` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1576` | 14 |
+| `getStyling` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1604` | 16 |
+| `checkDupId` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1696` | 2 |
+| `checkPointEnable` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1704` | 8 |
+| `checkActivated` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1722` | 2 |
+| `getPriority` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1732` | 2 |
+| `evaluateNode` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1745` | 3 |
+| `getMoreValue` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1762` | 21 |
+| `checkReq` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:1817` | 38 |
+| `checkRequirements` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2017` | 2 |
+| `wrapYoutubePlayer` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2037` | 4 |
+| `load` | method | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2040` | 1 |
+| `play` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2049` | 0 |
+| `pause` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2050` | 0 |
+| `stop` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2051` | 0 |
+| `mute` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2052` | 0 |
+| `unMute` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2053` | 0 |
+| `setVolume` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2055` | 0 |
+| `isPlaying` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2057` | 0 |
+| `isStopped` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2058` | 0 |
+| `isMuted` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2059` | 0 |
+| `seekTo` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2061` | 0 |
+| `getCurrentTime` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2066` | 0 |
+| `getDuration` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2067` | 0 |
+| `getPlayerState` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2068` | 0 |
+| `getTitle` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2070` | 1 |
+| `getId` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2072` | 0 |
+| `wrapAudioPlayer` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2076` | 6 |
+| `load` | method | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2097` | 2 |
+| `play` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2105` | 1 |
+| `pause` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2110` | 1 |
+| `stop` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2111` | 1 |
+| `mute` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2116` | 1 |
+| `unMute` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2120` | 1 |
+| `setVolume` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2125` | 2 |
+| `isPlaying` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2132` | 1 |
+| `isStopped` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2133` | 0 |
+| `isMuted` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2134` | 0 |
+| `seekTo` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2136` | 1 |
+| `getCurrentTime` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2147` | 1 |
+| `getDuration` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2148` | 1 |
+| `getPlayerState` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2149` | 1 |
+| `getTitle` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2151` | 1 |
+| `getId` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2152` | 1 |
+| `createAudioPlayer` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2156` | 1 |
+| `retryAudioPlayer` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2169` | 2 |
+| `bgmFadeIn` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2180` | 20 |
+| `bgmPlay` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2181` | 3 |
+| `playProc` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2189` | 19 |
+| `bgmFadeOut` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2301` | 12 |
+| `playBgm` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2367` | 14 |
+| `loadYouTubeAPI` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2445` | 1 |
+| `initYoutubePlayer` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2458` | 8 |
+| `onReady` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2466` | 6 |
+| `base64ToArrayBuffer` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2489` | 0 |
+| `getCtx` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2500` | 0 |
+| `initSfx` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2505` | 2 |
+| `loadSfx` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2519` | 2 |
+| `playSfx` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2527` | 5 |
+| `playSfxOnSelect` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2547` | 11 |
+| `playSfxOnDeselect` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2579` | 11 |
+| `initStyling` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2611` | 71 |
+| `calcStackDiscount` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2645` | 3 |
+| `deleteDiscount` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2656` | 22 |
+| `emptyDiscount` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2680` | 25 |
+| `fillDiscount` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2799` | 17 |
+| `deselectDiscount` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:2914` | 26 |
+| `selectDiscount` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:3067` | 53 |
+| `expDiscount` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:3210` | 10 |
+| `checkPoints` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:3228` | 47 |
+| `checkAddons` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:3562` | 12 |
+| `setScoreValue` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:3594` | 15 |
+| `cleanActivated` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:3651` | 105 |
+| `deselectProc` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:3654` | 16 |
+| `clearProc` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:3679` | 32 |
+| `selectForceActivate` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:4024` | 19 |
+| `deselectTempActivate` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:4095` | 7 |
+| `deselectForceActivate` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:4122` | 16 |
+| `selectForceRandomActivate` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:4191` | 18 |
+| `removeCount` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:4269` | 12 |
+| `addCount` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:4326` | 16 |
+| `updateCount` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:4394` | 14 |
+| `deselectUpdateScore` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:4444` | 47 |
+| `selectUpdateScore` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:4868` | 51 |
+| `registerPendingDeselect` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5334` | 2 |
+| `cancelPendingDeselect` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5340` | 2 |
+| `releasePendingDeselect` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5351` | 2 |
+| `registerPendingForcedDeselect` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5355` | 5 |
+| `releasePendingForcedDeselect` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5377` | 1 |
+| `cancelPendingForcedDeselect` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5399` | 5 |
+| `registerPendingForcedSelection` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5426` | 3 |
+| `releasePendingForcedSelection` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5452` | 1 |
+| `cancelPendingForcedSelection` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5474` | 3 |
+| `runDetachedChoiceTask` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5494` | 3 |
+| `isSameTempActivationRequest` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5500` | 0 |
+| `beginSelectionMutation` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5510` | 0 |
+| `waitForSelectionDelay` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5514` | 0 |
+| `endSelectionMutation` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5527` | 0 |
+| `activateTempChoices` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5545` | 12 |
+| `clearWordDialog` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5645` | 8 |
+| `clearImgDialog` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5656` | 5 |
+| `openWordDialog` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5664` | 9 |
+| `openImgDialog` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5688` | 7 |
+| `delayProc` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5709` | 1 |
+| `abort` | arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5715` | 1 |
+| `cancelDelayProc` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5728` | 0 |
+| `deselectDiscountOther` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5733` | 11 |
+| `selectDiscountOther` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5778` | 11 |
+| `deselectCalculateScore` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5823` | 29 |
+| `selectCalculateScore` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5913` | 23 |
+| `deselectActivateOther` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:5987` | 22 |
+| `selectActivateOther` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:6123` | 18 |
+| `activateTarget` | arrow | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:6134` | 9 |
+| `selectDeactivateOther` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:6192` | 13 |
+| `deselectMissingReq` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:6251` | 14 |
+| `deselectModifyPoint` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:6298` | 16 |
+| `selectModifyPoint` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:6468` | 23 |
+| `setVariables` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:6556` | 8 |
+| `addAllowedChoice` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:6579` | 14 |
+| `deselectEffectProc` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:6614` | 47 |
+| `selectEffectProc` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:6841` | 48 |
+| `play` | arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:6843` | 4 |
+| `deselectHideContent` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:7027` | 13 |
+| `selectHideContent` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:7073` | 14 |
+| `selectScroll` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:7120` | 15 |
+| `checkAddonDeselectable` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:7165` | 10 |
+| `checkDeselectable` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:7195` | 1 |
+| `checkSelectable` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:7204` | 33 |
+| `addTempActivationRequest` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:7301` | 4 |
+| `applyForcedActivation` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:7320` | 8 |
+| `deselectObject` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:7333` | 49 |
+| `getDeselectSignal` | arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:7345` | 1 |
+| `deselectProcess` | arrow | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:7366` | 31 |
+| `selectObject` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:7553` | 64 |
+| `tmpAdd` | arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:7561` | 4 |
+| `selectProcess` | arrow | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:7651` | 28 |
+| `selectedOneMore` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:7816` | 70 |
+| `tmpAdd` | arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:7823` | 4 |
+| `selectProcess` | arrow | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:7913` | 35 |
+| `selectedOneLess` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:8149` | 52 |
+| `deselectProcess` | arrow | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:8178` | 28 |
+| `updateScores` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:8391` | 37 |
+| `selectObjectL` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:8652` | 52 |
+| `selectedOneMoreL` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:8945` | 51 |
+| `selectedOneLessL` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:9259` | 21 |
+| `activateProc` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:9312` | 16 |
+| `loadActivated` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:9364` | 1 |
+| `duplicateRow` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:9369` | 40 |
+| `getDataURL` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:9651` | 2 |
+| `isDataURL` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:9656` | 2 |
+| `isAvif` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:9661` | 2 |
+| `removeNulls` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:9950` | 2 |
+| `initFilterStyling` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:9968` | 21 |
+| `initPrivateStyling` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:9990` | 16 |
+| `compareVersion` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:10141` | 0 |
+| `migrateReq` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:10167` | 12 |
+| `migrateComparison` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:10168` | 11 |
+| `initializeApp` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:10228` | 118 |
+| `waitForImagesToLoad` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:11170` | 1 |
+| `forceEagerImageLoading` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:11182` | 0 |
+| `waitForBorderImagesToLoad` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:11192` | 2 |
+| `waitForRenderFrames` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:11216` | 1 |
+| `next` | function | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:11219` | 1 |
+| `findUnexportableImageUrls` | function | no | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:11227` | 4 |
+| `downloadAsImage` | function | yes | yes | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:11253` | 23 |
+| `captureFilter` | arrow | no | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:11270` | 1 |
+| `isMediaSupport` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:11416` | 1 |
+| `toggleTheme` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:11427` | 2 |
+| `applyTemplate` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:11470` | 6 |
+| `revertTemplate` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:11479` | 7 |
+| `applyWidth` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:11494` | 9 |
+| `revertWidth` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:11505` | 9 |
+| `applyCustomCSS` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:11521` | 5 |
+| `hexToRgba` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:11542` | 1 |
+| `closestByClassPrefix` | function | yes | no | `ICCPlus_Viewer/src/lib/store/store.svelte.ts:11553` | 1 |
 | `e` | function | no | no | `ICCPlus_Viewer/src/lib/utils/canvas-size.esm.min.js:9` | 2 |
 | `i` | function | no | no | `ICCPlus_Viewer/src/lib/utils/canvas-size.esm.min.js:9` | 1 |
 | `o` | function | no | no | `ICCPlus_Viewer/src/lib/utils/canvas-size.esm.min.js:9` | 3 |
@@ -2244,19 +2320,10 @@ the field-level occurrence map and UI strings.
 | `maxHeight` | method | no | no | `ICCPlus_Viewer/src/lib/utils/canvas-size.esm.min.js:9` | 1 |
 | `maxWidth` | method | no | no | `ICCPlus_Viewer/src/lib/utils/canvas-size.esm.min.js:9` | 1 |
 | `test` | method | no | no | `ICCPlus_Viewer/src/lib/utils/canvas-size.esm.min.js:9` | 1 |
-| `getSelectedObjectName` | function | no | no | `ICCPlus_Viewer/src/lib/viewer/AppBuildForm.svelte:51` | 13 |
 | `saveProcess` | function | no | no | `ICCPlus_Viewer/src/lib/viewer/AppGlobalSettings.svelte:279` | 0 |
 | `allowDeselectInBackpack` | function | no | no | `ICCPlus_Viewer/src/lib/viewer/AppGlobalSettings.svelte:286` | 6 |
 | `beforeClose` | function | no | no | `ICCPlus_Viewer/src/lib/viewer/AppGlobalSettings.svelte:297` | 13 |
-| `setFilters` | function | no | no | `ICCPlus_Viewer/src/lib/viewer/AppObject.svelte:551` | 82 |
-| `objectWidthClass` | function | no | no | `ICCPlus_Viewer/src/lib/viewer/AppObject.svelte:664` | 8 |
-| `handleCounter` | function | no | yes | `ICCPlus_Viewer/src/lib/viewer/AppObject.svelte:687` | 11 |
-| `activateObject` | function | no | no | `ICCPlus_Viewer/src/lib/viewer/AppObject.svelte:711` | 17 |
-| `copyTooltip` | function | no | no | `ICCPlus_Viewer/src/lib/viewer/AppObject.svelte:748` | 5 |
-| `renderIcon` | function | no | no | `ICCPlus_Viewer/src/lib/viewer/AppPointBar.svelte:72` | 8 |
-| `deselectAll` | function | no | yes | `ICCPlus_Viewer/src/lib/viewer/AppRow.svelte:372` | 7 |
-| `buttonActivate` | function | no | no | `ICCPlus_Viewer/src/lib/viewer/AppRow.svelte:401` | 38 |
-| `copyTooltip` | function | no | no | `ICCPlus_Viewer/src/lib/viewer/AppRow.svelte:548` | 5 |
+| `objectWidthClass` | function | no | no | `ICCPlus_Viewer/src/lib/viewer/AppObject.svelte:33` | 8 |
 | `action` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/viewer/AppSaveLoad.svelte:138` | 0 |
 | `beforeClosed` | function | no | no | `ICCPlus_Viewer/src/lib/viewer/AppSaveLoad.svelte:158` | 1 |
 | `loadApp` | function | no | yes | `ICCPlus_Viewer/src/lib/viewer/AppSaveLoad.svelte:163` | 3 |
@@ -2267,18 +2334,6 @@ the field-level occurrence map and UI strings.
 | `removeSave` | function | no | no | `ICCPlus_Viewer/src/lib/viewer/AppSaveLoad.svelte:219` | 1 |
 | `getChoiceLabel` | function | no | no | `ICCPlus_Viewer/src/lib/viewer/AppSearchForm.svelte:111` | 2 |
 | `beforeClose` | function | no | no | `ICCPlus_Viewer/src/lib/viewer/DlgCommon.svelte:59` | 1 |
-| `addonWidthClass` | function | no | no | `ICCPlus_Viewer/src/lib/viewer/Object/ObjectAddon.svelte:615` | 4 |
-| `copyTooltip` | function | no | no | `ICCPlus_Viewer/src/lib/viewer/Object/ObjectAddon.svelte:636` | 4 |
-| `getRadius` | function | no | no | `ICCPlus_Viewer/src/lib/viewer/Object/ObjectAddon.svelte:648` | 5 |
-| `handleCounter` | function | no | yes | `ICCPlus_Viewer/src/lib/viewer/Object/ObjectAddon.svelte:688` | 12 |
-| `activateObject` | function | no | no | `ICCPlus_Viewer/src/lib/viewer/Object/ObjectAddon.svelte:711` | 17 |
-| `clickCounterPlus` | function | no | no | `ICCPlus_Viewer/src/lib/viewer/Object/ObjectMultiChoice.svelte:95` | 0 |
-| `clickCounterMinus` | function | no | no | `ICCPlus_Viewer/src/lib/viewer/Object/ObjectMultiChoice.svelte:99` | 0 |
-| `handleSliderUp` | function | no | yes | `ICCPlus_Viewer/src/lib/viewer/Object/ObjectMultiChoice.svelte:103` | 1 |
-| `blur` | arrow | no | no | `ICCPlus_Viewer/src/lib/viewer/Object/ObjectMultiChoice.svelte:104` | 1 |
-| `clickNumber` | function | no | no | `ICCPlus_Viewer/src/lib/viewer/Object/ObjectMultiChoice.svelte:130` | 4 |
-| `handleManually` | function | no | yes | `ICCPlus_Viewer/src/lib/viewer/Object/ObjectMultiChoice.svelte:138` | 2 |
-| `isPointtypeActivated` | function | no | no | `ICCPlus_Viewer/src/lib/viewer/Object/ObjectScore.svelte:263` | 7 |
 | `action` | property-arrow | no | no | `ICCPlus_Viewer/src/lib/viewer/ViewerMain.svelte:178` | 0 |
 | `buildContext` | function | no | no | `ICCPlus_Viewer/src/lib/viewer/ViewerMain.svelte:275` | 2 |
 | `calTime` | function | no | no | `ICCPlus_Viewer/src/lib/viewer/ViewerMain.svelte:282` | 0 |
@@ -2293,74 +2348,72 @@ the field-level occurrence map and UI strings.
 | `handleVolumebarUp` | function | no | no | `ICCPlus_Viewer/src/lib/viewer/ViewerMain.svelte:419` | 3 |
 | `beforeunloadHandler` | arrow | no | no | `ICCPlus_Viewer/src/main.ts:12` | 0 |
 | `assetFileNames` | property-arrow | no | no | `ICCPlus_Viewer/vite.config.local.ts:25` | 2 |
-| `assetFileNames` | property-arrow | no | no | `ICCPlus_Viewer/vite.config.ts:55` | 2 |
+| `assetFileNames` | property-arrow | no | no | `ICCPlus_Viewer/vite.config.ts:50` | 2 |
 
 ## Svelte components
 
 | Component | Lines | Model fields | Extracted UI labels |
 | --- | ---: | ---: | ---: |
-| `ICCPlus/src/App.svelte` | 172 | 17 | 4 |
-| `ICCPlus/src/lib/creator/AppBuildForm.svelte` | 126 | 17 | 6 |
+| `ICCPlus/src/App.svelte` | 173 | 17 | 4 |
 | `ICCPlus/src/lib/creator/AppButtonSettings.svelte` | 181 | 21 | 8 |
 | `ICCPlus/src/lib/creator/AppCreateMultipleChoice.svelte` | 40 | 5 | 4 |
 | `ICCPlus/src/lib/creator/AppCustomCSS.svelte` | 76 | 11 | 3 |
-| `ICCPlus/src/lib/creator/AppDesign.svelte` | 206 | 24 | 4 |
+| `ICCPlus/src/lib/creator/AppDesign.svelte` | 206 | 25 | 4 |
 | `ICCPlus/src/lib/creator/AppFeature.svelte` | 117 | 21 | 2 |
-| `ICCPlus/src/lib/creator/AppGlobalSettings.svelte` | 649 | 63 | 14 |
-| `ICCPlus/src/lib/creator/AppObject.svelte` | 2912 | 421 | 43 |
+| `ICCPlus/src/lib/creator/AppGlobalSettings.svelte` | 650 | 64 | 14 |
+| `ICCPlus/src/lib/creator/AppObject.svelte` | 64 | 26 | 0 |
 | `ICCPlus/src/lib/creator/AppObjectList.svelte` | 100 | 15 | 2 |
-| `ICCPlus/src/lib/creator/AppObjectSettings.svelte` | 401 | 64 | 8 |
-| `ICCPlus/src/lib/creator/AppPointBar.svelte` | 79 | 34 | 0 |
+| `ICCPlus/src/lib/creator/AppObjectSettings.svelte` | 402 | 65 | 8 |
 | `ICCPlus/src/lib/creator/AppProjectStats.svelte` | 210 | 13 | 2 |
-| `ICCPlus/src/lib/creator/AppRequirement.svelte` | 229 | 38 | 17 |
-| `ICCPlus/src/lib/creator/AppRow.svelte` | 1111 | 215 | 14 |
+| `ICCPlus/src/lib/creator/AppRequirement.svelte` | 268 | 39 | 11 |
+| `ICCPlus/src/lib/creator/AppRow.svelte` | 267 | 70 | 1 |
 | `ICCPlus/src/lib/creator/AppRowList.svelte` | 119 | 20 | 2 |
-| `ICCPlus/src/lib/creator/AppRowSettings.svelte` | 454 | 56 | 11 |
-| `ICCPlus/src/lib/creator/AppSaveLoad.svelte` | 760 | 58 | 7 |
-| `ICCPlus/src/lib/creator/AppSearchForm.svelte` | 124 | 18 | 2 |
-| `ICCPlus/src/lib/creator/AppViewerConfig.svelte` | 195 | 26 | 6 |
-| `ICCPlus/src/lib/creator/CreatorMain.svelte` | 1062 | 138 | 6 |
-| `ICCPlus/src/lib/creator/Design/AppAddonDesign.svelte` | 348 | 60 | 27 |
-| `ICCPlus/src/lib/creator/Design/AppAddonImage.svelte` | 185 | 35 | 13 |
-| `ICCPlus/src/lib/creator/Design/AppBackground.svelte` | 244 | 33 | 2 |
+| `ICCPlus/src/lib/creator/AppRowSettings.svelte` | 455 | 57 | 11 |
+| `ICCPlus/src/lib/creator/AppSaveLoad.svelte` | 761 | 59 | 7 |
+| `ICCPlus/src/lib/creator/AppSearchForm.svelte` | 124 | 19 | 2 |
+| `ICCPlus/src/lib/creator/AppViewerConfig.svelte` | 196 | 27 | 6 |
+| `ICCPlus/src/lib/creator/CreatorMain.svelte` | 1063 | 139 | 6 |
+| `ICCPlus/src/lib/creator/Design/AppAddonDesign.svelte` | 355 | 60 | 27 |
+| `ICCPlus/src/lib/creator/Design/AppAddonImage.svelte` | 192 | 35 | 13 |
+| `ICCPlus/src/lib/creator/Design/AppBackground.svelte` | 251 | 33 | 2 |
 | `ICCPlus/src/lib/creator/Design/AppBackpack.svelte` | 99 | 19 | 3 |
-| `ICCPlus/src/lib/creator/Design/AppChoiceDesign.svelte` | 290 | 54 | 27 |
-| `ICCPlus/src/lib/creator/Design/AppChoiceImage.svelte` | 172 | 36 | 13 |
-| `ICCPlus/src/lib/creator/Design/AppFilter.svelte` | 435 | 104 | 10 |
-| `ICCPlus/src/lib/creator/Design/AppMultiChoice.svelte` | 123 | 17 | 4 |
-| `ICCPlus/src/lib/creator/Design/AppPointbar.svelte` | 138 | 30 | 8 |
-| `ICCPlus/src/lib/creator/Design/AppRowDesign.svelte` | 261 | 57 | 34 |
-| `ICCPlus/src/lib/creator/Design/AppRowImage.svelte` | 171 | 34 | 13 |
-| `ICCPlus/src/lib/creator/Design/AppText.svelte` | 270 | 49 | 4 |
-| `ICCPlus/src/lib/creator/DlgBackpack.svelte` | 79 | 25 | 2 |
-| `ICCPlus/src/lib/creator/DlgCommon.svelte` | 68 | 11 | 3 |
+| `ICCPlus/src/lib/creator/Design/AppChoiceDesign.svelte` | 297 | 54 | 27 |
+| `ICCPlus/src/lib/creator/Design/AppChoiceImage.svelte` | 179 | 36 | 13 |
+| `ICCPlus/src/lib/creator/Design/AppFilter.svelte` | 442 | 104 | 10 |
+| `ICCPlus/src/lib/creator/Design/AppMultiChoice.svelte` | 131 | 17 | 4 |
+| `ICCPlus/src/lib/creator/Design/AppPointbar.svelte` | 139 | 30 | 8 |
+| `ICCPlus/src/lib/creator/Design/AppRowDesign.svelte` | 268 | 57 | 34 |
+| `ICCPlus/src/lib/creator/Design/AppRowImage.svelte` | 178 | 34 | 13 |
+| `ICCPlus/src/lib/creator/Design/AppText.svelte` | 278 | 49 | 4 |
+| `ICCPlus/src/lib/creator/DlgBackpack.svelte` | 79 | 26 | 2 |
+| `ICCPlus/src/lib/creator/DlgCommon.svelte` | 70 | 11 | 3 |
+| `ICCPlus/src/lib/creator/EditObject.svelte` | 2232 | 237 | 43 |
+| `ICCPlus/src/lib/creator/EditRow.svelte` | 517 | 96 | 13 |
 | `ICCPlus/src/lib/creator/Features/AppBackpack.svelte` | 372 | 69 | 3 |
-| `ICCPlus/src/lib/creator/Features/AppCategories.svelte` | 304 | 34 | 3 |
+| `ICCPlus/src/lib/creator/Features/AppCategories.svelte` | 305 | 34 | 3 |
 | `ICCPlus/src/lib/creator/Features/AppDefaults.svelte` | 412 | 47 | 23 |
-| `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte` | 433 | 38 | 6 |
-| `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte` | 319 | 29 | 8 |
-| `ICCPlus/src/lib/creator/Features/AppGroups.svelte` | 415 | 33 | 6 |
-| `ICCPlus/src/lib/creator/Features/AppIdSearch.svelte` | 131 | 14 | 3 |
+| `ICCPlus/src/lib/creator/Features/AppDesignGroups.svelte` | 438 | 38 | 6 |
+| `ICCPlus/src/lib/creator/Features/AppGlobalRequirements.svelte` | 322 | 28 | 8 |
+| `ICCPlus/src/lib/creator/Features/AppGroups.svelte` | 418 | 33 | 6 |
+| `ICCPlus/src/lib/creator/Features/AppIdSearch.svelte` | 131 | 15 | 3 |
 | `ICCPlus/src/lib/creator/Features/AppPointSettings.svelte` | 258 | 35 | 5 |
-| `ICCPlus/src/lib/creator/Features/AppPoints.svelte` | 413 | 45 | 14 |
-| `ICCPlus/src/lib/creator/Features/AppPrivateDesign.svelte` | 237 | 38 | 4 |
-| `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte` | 308 | 32 | 6 |
+| `ICCPlus/src/lib/creator/Features/AppPoints.svelte` | 416 | 45 | 14 |
+| `ICCPlus/src/lib/creator/Features/AppPrivateDesign.svelte` | 237 | 39 | 4 |
+| `ICCPlus/src/lib/creator/Features/AppSoundEffects.svelte` | 309 | 31 | 6 |
 | `ICCPlus/src/lib/creator/Features/AppSymbols.svelte` | 235 | 25 | 5 |
 | `ICCPlus/src/lib/creator/Features/AppTemplates.svelte` | 1651 | 206 | 10 |
-| `ICCPlus/src/lib/creator/Features/AppVariables.svelte` | 247 | 24 | 6 |
-| `ICCPlus/src/lib/creator/Features/AppWords.svelte` | 247 | 24 | 6 |
-| `ICCPlus/src/lib/creator/Object/ObjectAddon.svelte` | 2401 | 400 | 38 |
-| `ICCPlus/src/lib/creator/Object/ObjectDesignGroup.svelte` | 48 | 9 | 1 |
-| `ICCPlus/src/lib/creator/Object/ObjectGroup.svelte` | 48 | 9 | 1 |
-| `ICCPlus/src/lib/creator/Object/ObjectInnerReq.svelte` | 267 | 32 | 10 |
-| `ICCPlus/src/lib/creator/Object/ObjectMultiChoice.svelte` | 149 | 34 | 0 |
-| `ICCPlus/src/lib/creator/Object/ObjectRequired.svelte` | 174 | 34 | 4 |
-| `ICCPlus/src/lib/creator/Object/ObjectScore.svelte` | 584 | 101 | 11 |
-| `ICCPlus/src/lib/creator/Object/ObjectSelectDialog.svelte` | 41 | 4 | 4 |
+| `ICCPlus/src/lib/creator/Features/AppVariables.svelte` | 251 | 24 | 6 |
+| `ICCPlus/src/lib/creator/Features/AppWords.svelte` | 251 | 24 | 6 |
+| `ICCPlus/src/lib/creator/Object/EditAddon.svelte` | 1695 | 179 | 38 |
+| `ICCPlus/src/lib/creator/Object/EditDesignGroup.svelte` | 48 | 9 | 1 |
+| `ICCPlus/src/lib/creator/Object/EditGroup.svelte` | 49 | 9 | 1 |
+| `ICCPlus/src/lib/creator/Object/EditInnerReq.svelte` | 350 | 33 | 10 |
+| `ICCPlus/src/lib/creator/Object/EditRequired.svelte` | 126 | 28 | 4 |
+| `ICCPlus/src/lib/creator/Object/EditScore.svelte` | 309 | 47 | 11 |
 | `ICCPlus/src/lib/custom/accordion/Accordion.svelte` | 145 | 5 | 0 |
 | `ICCPlus/src/lib/custom/accordion/Header.svelte` | 162 | 6 | 0 |
 | `ICCPlus/src/lib/custom/accordion/Panel.svelte` | 249 | 6 | 0 |
-| `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte` | 788 | 24 | 0 |
+| `ICCPlus/src/lib/custom/autocomplete/Autocomplete.svelte` | 790 | 24 | 0 |
 | `ICCPlus/src/lib/custom/chip-input/ChipInput.svelte` | 450 | 10 | 0 |
 | `ICCPlus/src/lib/custom/select/Option.svelte` | 67 | 4 | 0 |
 | `ICCPlus/src/lib/custom/select/Select.svelte` | 836 | 21 | 0 |
@@ -2388,30 +2441,32 @@ the field-level occurrence map and UI strings.
 | `ICCPlus/src/lib/custom/textfield/icon/Icon.svelte` | 159 | 8 | 0 |
 | `ICCPlus/src/lib/custom/tooltip/Tooltip.svelte` | 48 | 6 | 0 |
 | `ICCPlus/src/lib/custom/tooltip/Wrapper.svelte` | 10 | 2 | 0 |
-| `ICCPlus/src/lib/information/InfoMain.svelte` | 1897 | 58 | 0 |
+| `ICCPlus/src/lib/information/InfoMain.svelte` | 1955 | 59 | 0 |
 | `ICCPlus/src/lib/information/InfoPanel.svelte` | 17 | 2 | 0 |
+| `ICCPlus/src/lib/shared/AppBuildForm.svelte` | 181 | 17 | 6 |
+| `ICCPlus/src/lib/shared/AppPointBar.svelte` | 79 | 34 | 0 |
+| `ICCPlus/src/lib/shared/ViewAddon.svelte` | 749 | 256 | 0 |
+| `ICCPlus/src/lib/shared/ViewMultiChoice.svelte` | 149 | 34 | 0 |
+| `ICCPlus/src/lib/shared/ViewObject.svelte` | 746 | 238 | 0 |
+| `ICCPlus/src/lib/shared/ViewRequired.svelte` | 54 | 13 | 0 |
+| `ICCPlus/src/lib/shared/ViewRow.svelte` | 393 | 134 | 0 |
+| `ICCPlus/src/lib/shared/ViewScore.svelte` | 296 | 85 | 0 |
+| `ICCPlus/src/lib/shared/ViewSelectDialog.svelte` | 41 | 4 | 4 |
 | `ICCPlus/src/lib/store/CustomAutocomplete.svelte` | 54 | 4 | 0 |
 | `ICCPlus/src/lib/store/CustomChipInput.svelte` | 51 | 6 | 1 |
 | `ICCPlus/src/lib/store/ImageUpload.svelte` | 454 | 18 | 14 |
 | `ICCPlus/src/lib/store/PictureInput.svelte` | 567 | 14 | 0 |
 | `ICCPlus/src/lib/store/Tiptap.svelte` | 702 | 14 | 17 |
-| `ICCPlus/src/lib/viewer/AppBuildForm.svelte` | 126 | 17 | 6 |
 | `ICCPlus/src/lib/viewer/AppGlobalSettings.svelte` | 296 | 38 | 7 |
-| `ICCPlus/src/lib/viewer/AppObject.svelte` | 760 | 240 | 0 |
-| `ICCPlus/src/lib/viewer/AppPointBar.svelte` | 79 | 34 | 0 |
-| `ICCPlus/src/lib/viewer/AppRow.svelte` | 558 | 160 | 0 |
+| `ICCPlus/src/lib/viewer/AppObject.svelte` | 55 | 21 | 0 |
+| `ICCPlus/src/lib/viewer/AppRow.svelte` | 180 | 43 | 0 |
 | `ICCPlus/src/lib/viewer/AppSaveLoad.svelte` | 225 | 22 | 3 |
-| `ICCPlus/src/lib/viewer/AppSearchForm.svelte` | 124 | 17 | 2 |
-| `ICCPlus/src/lib/viewer/DlgBackpack.svelte` | 79 | 24 | 2 |
+| `ICCPlus/src/lib/viewer/AppSearchForm.svelte` | 124 | 18 | 2 |
+| `ICCPlus/src/lib/viewer/DlgBackpack.svelte` | 79 | 25 | 2 |
 | `ICCPlus/src/lib/viewer/DlgCommon.svelte` | 68 | 11 | 3 |
-| `ICCPlus/src/lib/viewer/Object/ObjectAddon.svelte` | 744 | 252 | 0 |
-| `ICCPlus/src/lib/viewer/Object/ObjectMultiChoice.svelte` | 149 | 34 | 0 |
-| `ICCPlus/src/lib/viewer/Object/ObjectRequired.svelte` | 53 | 13 | 0 |
-| `ICCPlus/src/lib/viewer/Object/ObjectScore.svelte` | 285 | 84 | 0 |
-| `ICCPlus/src/lib/viewer/Object/ObjectSelectDialog.svelte` | 41 | 4 | 4 |
-| `ICCPlus/src/lib/viewer/ViewerMain.svelte` | 460 | 73 | 7 |
-| `ICCPlus_Viewer/src/App.svelte` | 272 | 12 | 0 |
-| `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte` | 788 | 24 | 0 |
+| `ICCPlus/src/lib/viewer/ViewerMain.svelte` | 461 | 74 | 7 |
+| `ICCPlus_Viewer/src/App.svelte` | 272 | 13 | 0 |
+| `ICCPlus_Viewer/src/lib/custom/autocomplete/Autocomplete.svelte` | 790 | 24 | 0 |
 | `ICCPlus_Viewer/src/lib/custom/select/Option.svelte` | 67 | 4 | 0 |
 | `ICCPlus_Viewer/src/lib/custom/select/Select.svelte` | 836 | 21 | 0 |
 | `ICCPlus_Viewer/src/lib/custom/select/helper-text/HelperText.svelte` | 154 | 7 | 0 |
@@ -2427,20 +2482,22 @@ the field-level occurrence map and UI strings.
 | `ICCPlus_Viewer/src/lib/custom/textfield/icon/Icon.svelte` | 159 | 8 | 0 |
 | `ICCPlus_Viewer/src/lib/custom/tooltip/Tooltip.svelte` | 48 | 6 | 0 |
 | `ICCPlus_Viewer/src/lib/custom/tooltip/Wrapper.svelte` | 10 | 2 | 0 |
+| `ICCPlus_Viewer/src/lib/shared/AppBuildForm.svelte` | 181 | 17 | 6 |
+| `ICCPlus_Viewer/src/lib/shared/AppPointBar.svelte` | 79 | 34 | 0 |
+| `ICCPlus_Viewer/src/lib/shared/ViewAddon.svelte` | 749 | 256 | 0 |
+| `ICCPlus_Viewer/src/lib/shared/ViewMultiChoice.svelte` | 149 | 34 | 0 |
+| `ICCPlus_Viewer/src/lib/shared/ViewObject.svelte` | 746 | 238 | 0 |
+| `ICCPlus_Viewer/src/lib/shared/ViewRequired.svelte` | 54 | 13 | 0 |
+| `ICCPlus_Viewer/src/lib/shared/ViewRow.svelte` | 393 | 134 | 0 |
+| `ICCPlus_Viewer/src/lib/shared/ViewScore.svelte` | 296 | 85 | 0 |
+| `ICCPlus_Viewer/src/lib/shared/ViewSelectDialog.svelte` | 41 | 4 | 4 |
 | `ICCPlus_Viewer/src/lib/store/ImageUpload.svelte` | 454 | 18 | 14 |
 | `ICCPlus_Viewer/src/lib/store/PictureInput.svelte` | 567 | 14 | 0 |
-| `ICCPlus_Viewer/src/lib/viewer/AppBuildForm.svelte` | 126 | 17 | 6 |
 | `ICCPlus_Viewer/src/lib/viewer/AppGlobalSettings.svelte` | 316 | 38 | 7 |
-| `ICCPlus_Viewer/src/lib/viewer/AppObject.svelte` | 759 | 240 | 0 |
-| `ICCPlus_Viewer/src/lib/viewer/AppPointBar.svelte` | 79 | 34 | 0 |
-| `ICCPlus_Viewer/src/lib/viewer/AppRow.svelte` | 558 | 160 | 0 |
+| `ICCPlus_Viewer/src/lib/viewer/AppObject.svelte` | 55 | 21 | 0 |
+| `ICCPlus_Viewer/src/lib/viewer/AppRow.svelte` | 180 | 43 | 0 |
 | `ICCPlus_Viewer/src/lib/viewer/AppSaveLoad.svelte` | 225 | 22 | 3 |
-| `ICCPlus_Viewer/src/lib/viewer/AppSearchForm.svelte` | 124 | 17 | 2 |
-| `ICCPlus_Viewer/src/lib/viewer/DlgBackpack.svelte` | 79 | 24 | 2 |
+| `ICCPlus_Viewer/src/lib/viewer/AppSearchForm.svelte` | 124 | 18 | 2 |
+| `ICCPlus_Viewer/src/lib/viewer/DlgBackpack.svelte` | 79 | 25 | 2 |
 | `ICCPlus_Viewer/src/lib/viewer/DlgCommon.svelte` | 68 | 11 | 3 |
-| `ICCPlus_Viewer/src/lib/viewer/Object/ObjectAddon.svelte` | 743 | 252 | 0 |
-| `ICCPlus_Viewer/src/lib/viewer/Object/ObjectMultiChoice.svelte` | 149 | 34 | 0 |
-| `ICCPlus_Viewer/src/lib/viewer/Object/ObjectRequired.svelte` | 53 | 13 | 0 |
-| `ICCPlus_Viewer/src/lib/viewer/Object/ObjectScore.svelte` | 285 | 84 | 0 |
-| `ICCPlus_Viewer/src/lib/viewer/Object/ObjectSelectDialog.svelte` | 41 | 4 | 4 |
-| `ICCPlus_Viewer/src/lib/viewer/ViewerMain.svelte` | 430 | 73 | 5 |
+| `ICCPlus_Viewer/src/lib/viewer/ViewerMain.svelte` | 430 | 74 | 5 |

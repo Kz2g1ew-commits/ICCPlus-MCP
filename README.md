@@ -13,11 +13,11 @@ The server gives an AI agent a complete ICC Plus project model generated and
 indexed directly from the upstream source:
 
 - the project schema and current defaults are generated from ICC Plus source;
-- every one of the 59 declared model types and 903 unique fields is discoverable;
-- all 301 authored source/build/config/patch files and 2,074 named
+- every one of the 62 declared model types and 916 unique fields is discoverable;
+- all 308 authored source/build/config/patch files and 2,108 named
   functions/methods across the creator and standalone viewer are indexed with exact
   source, SHA-256 evidence, signatures, model-field usage, and line spans;
-- all 76 files in the requested deployment repository and 34 files inside its
+- all 75 files in the requested deployment repository and 33 files inside its
   official viewer archives have byte counts and SHA-256 manifests;
 - high-level tools preserve IDs, ordering, parent links, and reciprocal memberships;
 - generic RFC 6902 patching keeps new or uncommon upstream fields accessible;
@@ -27,10 +27,13 @@ indexed directly from the upstream source:
 - ICC Plus v2.10 row-width preservation, build-form visibility/debug titles,
   split score-recalculation controls, hidden row menus, and addon state CSS
   classes are modeled and discoverable;
+- ICC Plus v2.11 comparison and custom-expression requirements are validated
+  and evaluated with the viewer's own semantics, including its load-time
+  requirement migration;
 - official web and local viewer archives can be built without opening the creator UI.
 
-Compatibility is currently generated from ICC Plus `v2.10.14`, source commit
-`21d340238fa16f4e66a61727f797d334b0486fda`.
+Compatibility is currently generated from ICC Plus `v2.11.2`, source commit
+`fd308460ee9196777c651c6fa1d90eb494f4b67e`.
 
 The v2.10.6 update adds point bar background images (`styling.barBackgroundImage`,
 `isBarBgRepeat`, `isBarBgFitIn`, `isBarBgOverlay`), negative colors/icons at zero
@@ -60,11 +63,33 @@ which broke local viewer export in the upstream creator; v2.10.14 restores
 them. For marker-less v2.10.13 templates the MCP embeds the project into the
 default project initializer instead, so local viewer builds keep working.
 
+v2.11.0 reworks requirements. Comparison requirements (`points`,
+`pointCompare`, new `choice`, `selFromRows`, `selFromGroups`, `selFromWhole`)
+share one evaluator: `type` picks the left value and the new `cmpType` picks the
+right value (number, point, row or group selection counts through
+`selTargets`), with `more` operands that can also read choices, rows, and
+groups. The new `custom` type evaluates an expression with `{point:ID}`,
+`{choice:ID}`, `{row:ID}`, `{word:ID}`, `{variable:ID}`, and `{req:ID}`
+variables. Choices and selectable addons gain `showOrigScore` (strike through
+the pre-discount score) and `hideScoreUpdate` (leave them out of score update
+notifications).
+
+The v2.11.2 viewer runs its pre-v2.11 requirement migration on every load,
+because it reads a version field projects do not have. The migration rewrites
+selection-count operators from `selFromOperators`, copies the top-level
+`selNum` into `reqPoints`, and turns `more` operands of type `id` into point
+operands. The MCP evaluator applies the same rewrite before evaluating; the
+normalizer migrates pre-v2.11 projects as intended and keeps `selNum` and
+`selFromOperators` in sync so authored values survive the viewer's rewrite;
+validation warns where a value would still change. See
+[the 2.11.2 update review](analysis/UPDATE_2.11.2.md).
+
 For upstream runtime fixes (row deselection, scroll-to-choice, delayed selection
 on build load, addon width effects, selectable addon visibility, unspaced text
 wrapping, discount refunds on deselection, and the changes above), use the
-official v2.10.14 creator/viewer templates. Updating this MCP does not replace
+official v2.11.2 creator/viewer templates. Updating this MCP does not replace
 templates already stored in your workspace. See
+[the 2.11.2 update review](analysis/UPDATE_2.11.2.md),
 [the 2.10.14 update review](analysis/UPDATE_2.10.14.md),
 [the 2.10.13 update review](analysis/UPDATE_2.10.13.md),
 [the 2.10.11 update review](analysis/UPDATE_2.10.11.md),

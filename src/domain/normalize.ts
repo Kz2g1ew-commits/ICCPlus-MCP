@@ -1,4 +1,5 @@
 import { asArray, asObjectArray, asString, cloneJson, isJsonObject } from './json.js';
+import { forEachRequirementList, normalizeComparisonRequirement } from './requirement-migration.js';
 import { createDefaultProject, generateEntityId } from './factories.js';
 import { ModelIndex } from './model-index.js';
 import type { EntityType, JsonObject, JsonValue } from './types.js';
@@ -335,6 +336,23 @@ function rebuildGroupDesignMemberships(project: JsonObject, changes: string[]): 
   }
 }
 
+// v2.11 reworked comparison requirements (cmpType, selTargets, unified
+// operators). Projects saved before v2.11 get the intended migration; every
+// project is then kept stable under the viewer's unconditional load migration.
+function normalizeComparisons(project: JsonObject, changes: string[]): void {
+  const legacyProject = versionBefore(asString(project.version), '2.11.0');
+  const visit = (requirements: JsonObject[], path: string): void => {
+    for (let index = 0; index < requirements.length; index += 1) {
+      normalizeComparisonRequirement(requirements[index]!, `${path}/${index}`, legacyProject, changes);
+    }
+  };
+  forEachRequirementList(project, visit);
+  const soundEffects = asObjectArray(project.soundEffects);
+  for (let index = 0; index < soundEffects.length; index += 1) {
+    visit(asObjectArray(soundEffects[index]!.requireds), `/soundEffects/${index}/requireds`);
+  }
+}
+
 export function normalizeProject(input: JsonObject): NormalizationResult {
   const project = cloneJson(input);
   const changes: string[] = [];
@@ -383,5 +401,6 @@ export function normalizeProject(input: JsonObject): NormalizationResult {
   rebuildGroupMemberships(project, changes);
   rebuildDesignMemberships(project, changes);
   rebuildGroupDesignMemberships(project, changes);
+  normalizeComparisons(project, changes);
   return { project, changes };
 }

@@ -52,7 +52,7 @@ describe('ICC Plus Custom CSS support', () => {
       source.file === 'ICCPlus_Viewer/src/lib/viewer/AppRow.svelte' && source.line > 0
     )).toBe(true);
     expect(choice?.sources.some((source) =>
-      source.file === 'ICCPlus_Viewer/src/lib/viewer/AppObject.svelte' && source.line > 0
+      source.file === 'ICCPlus_Viewer/src/lib/shared/ViewObject.svelte' && source.line > 0
     )).toBe(true);
     expect(selected?.kind).toBe('state');
     expect(addonSelected?.kind).toBe('state');

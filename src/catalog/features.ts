@@ -59,13 +59,14 @@ export const FEATURE_FAMILIES: FeatureFamily[] = [
       'addonJustify accepts start, center, end, space-around, space-between, and since v2.10.11 fill. fill lays addons out like start without an align-content class.',
       'Since v2.10.11, each addon box grows to fill its width column (the column is a flex column and .addon has flex-grow-1).',
       'Moving a choice to another row keeps its id, like the v2.10.10 creator Copy and Delete action; use iccplus_move_entity.',
+      'Since v2.11.0, hideScoreUpdate on a choice or selectable addon leaves it out of score update notifications; choices with an empty title are always left out.',
     ],
   },
   {
     id: 'selection.multiple',
     title: 'Selection, counters, delays, and activation',
     summary: 'Control single/multiple selection, slider counters, auto activation, selection delays, forced activation/deactivation, reset behavior, and random activation.',
-    typeNames: ['ChoiceFunc', 'ActivatedMap', 'ChoiceOptions'],
+    typeNames: ['ChoiceFunc', 'ActivatedMap', 'ChoiceOptions', 'PendingForcedSelection', 'PendingForcedDeselect'],
     engineFunctions: [
       'checkActivated', 'cleanActivated', 'activateTempChoices',
       'selectedOneMore', 'selectedOneLess', 'loadActivated',
@@ -81,7 +82,7 @@ export const FEATURE_FAMILIES: FeatureFamily[] = [
   {
     id: 'requirements',
     title: 'Requirements and global requirements',
-    summary: 'Build nested selected/not-selected, point, point-comparison, X-of, row/group/whole selection, word, and reusable global requirement trees.',
+    summary: 'Build nested True/False, comparison, X-of, custom-expression, word, and reusable global requirement trees.',
     typeNames: ['Requireds', 'MoreReq', 'GlobalRequirement', 'ExprNode'],
     engineFunctions: ['checkReq', 'checkRequirements', 'getChoiceTitle'],
     authoringNotes: [
@@ -89,6 +90,12 @@ export const FEATURE_FAMILIES: FeatureFamily[] = [
       'Nested requireds are prerequisites for their parent requirement.',
       'Global requirement references can reference other global requirements; cycles are invalid.',
       'Since v2.10.9, a selected choice or addon is displayed as enabled even when its requirements fail.',
+      'v2.11 Comparison requirements: type picks the left value (points/pointCompare = point reqId, choice = selection count of choice reqId, selFromRows = selRows, selFromGroups = selGroups, selFromWhole = all main rows). cmpType picks the right value: 0 number reqPoints, 1 point reqId1, 3 row selTargets, 4 group selTargets. operator is 1 >, 2 >=, 3 ==, 4 <=, 5 <, 6 !=.',
+      'more operands add arithmetic to the right value: operator 1 +, 2 -, 3 *, 4 /, 5 % with priority; each operand uses cmpType 0 points, 1 point id, 2 choice id, 3 row selTargets, or 4 group selTargets.',
+      'A choice selection value is multipleUseVariable for multi-select choices with isMultipleUseVariable and otherwise 1 or 0.',
+      'ICC Plus v2.11.2 limitations: a cmpType 2 (choice) main target evaluates as 0; comparison requirements with required=false always fail; a False word requirement passes when the word matches, like a True one.',
+      'The v2.11.2 viewer runs its legacy requirement migration on every load: selection-count requirements get reqPoints from the top-level selNum and operator from selFromOperators, and more operands of type "id" become point operands. The MCP normalizer keeps selNum and selFromOperators in sync so authored values survive; validation warns when a value would still be rewritten.',
+      'type "custom" evaluates the expression in reqId with the @antv/expr engine after replacing {point:ID}, {choice:ID}, {row:ID}, {word:ID} (quoted text), {variable:ID} (0/1), and {req:ID} (0/1). Use === for equality; parse errors make the requirement fail.',
     ],
   },
   {
@@ -121,6 +128,7 @@ export const FEATURE_FAMILIES: FeatureFamily[] = [
       'Discount rules are effects on choices; transient applied-discount fields are runtime state.',
       'Non-stackable discounts resolve by the viewer engine and should be tested with representative builds.',
       'countPerSelection changes counting semantics for multi-selectable choices.',
+      'Since v2.11.0, showOrigScore on the discounting choice or addon shows the pre-discount score struck through next to the discounted value.',
     ],
   },
   {
@@ -247,7 +255,7 @@ export const FEATURE_FAMILIES: FeatureFamily[] = [
     id: 'viewer.builds',
     title: 'Viewer builds, search, backpack, and image download',
     summary: 'Configure viewer loading, title/favicon, local or web export, separate images, build save/load/autosave, search, backpack, and static image export.',
-    typeNames: ['ViewerConfig', 'ViewerSetting'],
+    typeNames: ['ViewerConfig', 'ViewerSetting', 'ImageExportFailure'],
     engineFunctions: [
       'getSelectedObjectId', 'getSearchables', 'downloadAsImage',
       'replaceImages', 'forceEagerImageLoading',
@@ -257,6 +265,7 @@ export const FEATURE_FAMILIES: FeatureFamily[] = [
       'Separate-image export deduplicates equal data URLs and rewrites project references.',
       'Build saves are keyed by CYOA link in the browser viewer.',
       'hideRowMenu hides edit-mode row menus while row requirements are unmet.',
+      'Since v2.11.0, the build form can encode build codes, and image download skips external images whose host does not allow CORS instead of failing.',
     ],
   },
   {

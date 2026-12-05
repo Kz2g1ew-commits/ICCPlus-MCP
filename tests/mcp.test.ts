@@ -145,14 +145,14 @@ describe('MCP integration', () => {
 
       const sourceEvidence = await client.callTool({
         name: 'iccplus_capabilities',
-        arguments: { topic: 'source:src/lib/creator/AppObject.svelte' },
+        arguments: { topic: 'source:src/lib/creator/EditObject.svelte' },
       });
       const source = sourceEvidence.structuredContent!.source as {
         file: string;
         functions: unknown[];
         fields: string[];
       };
-      expect(source.file).toBe('ICCPlus/src/lib/creator/AppObject.svelte');
+      expect(source.file).toBe('ICCPlus/src/lib/creator/EditObject.svelte');
       expect(source.functions.length).toBeGreaterThan(0);
       expect(source.fields).toContain('discountRows');
 

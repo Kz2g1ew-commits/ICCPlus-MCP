@@ -1,6 +1,7 @@
 import { randomBytes } from 'node:crypto';
 import defaultProjectJson from '../generated/default-project.json' with { type: 'json' };
 import { asBoolean, asNumber, asObjectArray, asString, cloneJson, deepMerge } from './json.js';
+import { CMP_NUMBER, CMP_POINT, COMPARISON_TYPES } from './requirement-migration.js';
 import { ModelIndex, TOP_LEVEL_ENTITY_KEYS } from './model-index.js';
 import type { EntityType, JsonObject } from './types.js';
 
@@ -311,5 +312,18 @@ export function createEntity(
       value = topLevelFactory(project, type);
       break;
   }
-  return deepMerge(value, overrides);
+  const merged = deepMerge(value, overrides);
+  if (type === 'requirement') initializeComparisonTarget(merged);
+  return merged;
+}
+
+// The v2.11 creator stores cmpType on every new comparison requirement. Without
+// it, normalization would treat the requirement as pre-v2.11 data.
+function initializeComparisonTarget(requirement: JsonObject): void {
+  const type = asString(requirement.type);
+  if (COMPARISON_TYPES.has(type) && requirement.cmpType === undefined) {
+    requirement.cmpType = type === 'pointCompare' ? CMP_POINT : CMP_NUMBER;
+  }
+  for (const child of asObjectArray(requirement.requireds)) initializeComparisonTarget(child);
+  for (const child of asObjectArray(requirement.orRequireds)) initializeComparisonTarget(child);
 }

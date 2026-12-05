@@ -960,6 +960,15 @@
         },
         "customText": {
           "type": "string"
+        },
+        "cmpType": {
+          "type": "number"
+        },
+        "selTargets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       },
       "required": [
@@ -987,8 +996,17 @@
         "type": {
           "type": "string"
         },
+        "cmpType": {
+          "type": "number"
+        },
         "id": {
           "type": "string"
+        },
+        "selTargets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         },
         "points": {
           "type": "number"
@@ -1149,6 +1167,9 @@
           "type": "number"
         },
         "countPerSelection": {
+          "type": "boolean"
+        },
+        "showOrigScore": {
           "type": "boolean"
         },
         "numDiscountChoices": {
@@ -1593,6 +1614,9 @@
           "type": "boolean"
         },
         "showDebugTitle": {
+          "type": "boolean"
+        },
+        "hideScoreUpdate": {
           "type": "boolean"
         },
         "id": {
@@ -1962,6 +1986,9 @@
         "countPerSelection": {
           "type": "boolean"
         },
+        "showOrigScore": {
+          "type": "boolean"
+        },
         "numDiscountChoices": {
           "type": "number"
         },
@@ -2406,6 +2433,9 @@
         "showDebugTitle": {
           "type": "boolean"
         },
+        "hideScoreUpdate": {
+          "type": "boolean"
+        },
         "id": {
           "type": "string"
         },
@@ -2581,6 +2611,9 @@
         "discountScoreCal": {
           "type": "number"
         },
+        "discountShowOrigScore": {
+          "type": "boolean"
+        },
         "isChangeDiscount": {
           "type": "boolean"
         },
@@ -2730,6 +2763,9 @@
         },
         "hideIcon": {
           "type": "boolean"
+        },
+        "showOrig": {
+          "type": "boolean"
         }
       },
       "required": [
@@ -2748,7 +2784,8 @@
         "replaceText",
         "consolidate",
         "hideValue",
-        "hideIcon"
+        "hideIcon",
+        "showOrig"
       ]
     },
     "Styling": {
@@ -4275,7 +4312,7 @@
     }
   },
   "$id": "https://github.com/Kz2g1ew-commits/ICCPlus-MCP/schema/iccplus-project.json",
-  "title": "ICC Plus project schema 2.10.14",
+  "title": "ICC Plus project schema 2.11.2",
   "description": "Generated from wahaha303/ICC-Plus-Svelte src/lib/store/types.ts.",
-  "x-iccplus-version": "2.10.14"
+  "x-iccplus-version": "2.11.2"
 }
